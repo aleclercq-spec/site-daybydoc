@@ -43,21 +43,21 @@ const nombres = ["Moins de 100", "100 à 300", "Plus de 300"];
         <p class="field__error" id="err-email" role="alert"></p>
       </div>
       <div class="field">
-        <label for="f-tel">Téléphone</label>
-        <input id="f-tel" name="telephone" type="tel" autocomplete="tel" aria-describedby="err-telephone" />
+        <label for="f-tel">Téléphone <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-tel" name="telephone" type="tel" required autocomplete="tel" aria-describedby="err-telephone" />
         <p class="field__error" id="err-telephone" role="alert"></p>
       </div>
       <div class="field">
-        <label for="f-nb">Nombre de médecins</label>
-        <select id="f-nb" name="nombre-medecins" aria-describedby="err-nombre-medecins">
+        <label for="f-nb">Nombre de médecins <span class="req" aria-hidden="true">*</span></label>
+        <select id="f-nb" name="nombre-medecins" required aria-describedby="err-nombre-medecins">
           <option value="">Choisir</option>
           {nombres.map((n) => <option value={n}>{n}</option>)}
         </select>
         <p class="field__error" id="err-nombre-medecins" role="alert"></p>
       </div>
       <div class="field field--full">
-        <label for="f-msg">Message</label>
-        <textarea id="f-msg" name="message" rows="4" aria-describedby="err-message"></textarea>
+        <label for="f-msg">Message <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-msg" name="message" required rows="4" aria-describedby="err-message"></textarea>
         <p class="field__error" id="err-message" role="alert"></p>
       </div>
       <div class="demo__submit">

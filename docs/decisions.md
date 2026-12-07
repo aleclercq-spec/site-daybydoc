@@ -68,3 +68,13 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 **Canonical sans `index.html`** — calculée depuis le chemin de la page ; `/merci` et `/404` ont aussi une canonical bien qu'en `noindex` (point mineur laissé).
 
 **Contrôles de non-régression en `node:test`** (structure, textes, formulaire, vidéo, animations) et en Chrome (`check:requests`, hors `npm run check` car Chrome est requis).
+
+## 2026-12-07 — Plus de « Se connecter » ; tous les champs du formulaire obligatoires
+
+**Choisi** (commentaires de l'utilisateur sur le design) : supprimer le lien « Se connecter » de l'en-tête et du pied de page ; rendre téléphone, nombre de médecins et message obligatoires (les 8 champs le sont).
+
+**Pourquoi :** demandé par l'utilisateur ; le site sert à obtenir des demandes de démo, pas à connecter les utilisateurs existants.
+
+**Remplace** la décision du 2026-11-23 qui prévoyait « Se connecter » vers `https://dbyd.fr` et trois champs facultatifs.
+
+**Coût si faux :** les utilisateurs existants n'ont plus de lien direct vers l'application (dbyd.fr) ; un champ obligatoire de plus peut décourager des demandes (surtout le téléphone). `check:texts` ignore « Se connecter » (`KNOWN_DIFFS`) car `kit/` le contient encore.

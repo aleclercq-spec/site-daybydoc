@@ -12,6 +12,7 @@ export const KNOWN_DIFFS = new Set([
   "Trois temps, une seule application",
   "Nom et prénom",
   "contact@dbyd.fr",
+  "Se connecter",
 ]);
 
 /** Textes visibles d'une maquette .dc.html (contenu de <x-dc>, hors script/style/helmet). */

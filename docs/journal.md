@@ -15,6 +15,10 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 - [ ] Optionnel : transférer le dépôt dans l'organisation `9troisquarts`.
 - Mineurs laissés de côté à la relecture : double décalage des ancres (`scroll-padding-top` et `scroll-margin-top`, `--header-h` mobile à 64 px pour un en-tête de 73 px) ; honeypot rempli par un remplissage automatique : le bouton ne fait rien, sans message ; canonical présente sur `/merci` et `/404` ; `check:texts` ignoré sans `kit/` et sens unique maquette vers site ; quatre messages d'erreur en `role="alert"` annoncés d'un coup.
 
+## 2026-12-07
+
+- Deux retouches issues des commentaires du design : lien « Se connecter » supprimé (en-tête et pied de page), les 8 champs du formulaire obligatoires. Maquettes (Accueil, Accueil-3, Mobile-1, Mobile-3) mises à jour (design v161). Mis en ligne sur demande de l'utilisateur. Voir `decisions.md`.
+
 ## 2026-11-25
 
 - **Mis en ligne** (push sur `main`, commit 59b95f9, déploiement Netlify vérifié : nouveau titre, champ `prenom`, contact@daybydoc.fr, carte en fond servie). La boîte contact@daybydoc.fr reçoit du courrier (confirmé par l'utilisateur). Reste à tester un envoi réel du formulaire avec les champs prénom / nom.

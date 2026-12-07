@@ -17,7 +17,7 @@ beforeEach(async () => {
 const $ = (name) => form.querySelector(`[name="${name}"]`);
 const err = (name) => d.getElementById(`err-${name}`).textContent;
 const fill = (v) => { for (const [k, val] of Object.entries(v)) $(k).value = val; };
-const VALID = { prenom: "Jeanne", nom: "Martin", fonction: "Président", structure: "ADOPS de la Somme", email: "jeanne@adops80.fr" };
+const VALID = { prenom: "Jeanne", nom: "Martin", fonction: "Président", structure: "ADOPS de la Somme", email: "jeanne@adops80.fr", telephone: "0322000000", "nombre-medecins": "100 à 300", message: "Bonjour" };
 const submit = () => { const e = new dom.window.Event("submit", { cancelable: true, bubbles: true }); form.dispatchEvent(e); return e; };
 
 test("prénom et nom : deux champs obligatoires distincts, refusés vides", () => {
@@ -42,7 +42,7 @@ test("messageFor : champ texte vide, liste vide, e-mail invalide", () => {
   assert.equal(mod.messageFor($("email")), "");
 });
 
-test("envoi vide : bloqué, 5 messages, focus sur le premier champ en erreur", () => {
+test("envoi vide : bloqué, 8 messages, focus sur le premier champ en erreur", () => {
   const e = submit();
   assert.equal(e.defaultPrevented, true);
   assert.equal(err("prenom"), "Merci de renseigner ce champ.");
@@ -50,7 +50,9 @@ test("envoi vide : bloqué, 5 messages, focus sur le premier champ en erreur", (
   assert.equal(err("fonction"), "Merci de faire un choix.");
   assert.equal(err("structure"), "Merci de renseigner ce champ.");
   assert.equal(err("email"), "Merci de renseigner ce champ.");
-  assert.equal(err("telephone"), "");
+  assert.equal(err("telephone"), "Merci de renseigner ce champ.");
+  assert.equal(err("nombre-medecins"), "Merci de faire un choix.");
+  assert.equal(err("message"), "Merci de renseigner ce champ.");
   assert.equal($("prenom").getAttribute("aria-invalid"), "true");
   assert.equal(d.activeElement, $("prenom"));
 });
@@ -68,7 +70,7 @@ test("formulaire valide : envoi laissé au navigateur (non bloqué), aucune erre
   fill(VALID);
   const e = submit();
   assert.equal(e.defaultPrevented, false);
-  for (const n of ["prenom", "nom", "fonction", "structure", "email"]) assert.equal(err(n), "");
+  for (const n of ["prenom", "nom", "fonction", "structure", "email", "telephone", "nombre-medecins", "message"]) assert.equal(err(n), "");
 });
 
 test("champ obligatoire rempli d'espaces : traité comme vide, envoi bloqué", () => {

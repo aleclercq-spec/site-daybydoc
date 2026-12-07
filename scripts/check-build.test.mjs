@@ -75,10 +75,9 @@ test("formulaire de démo : attributs Netlify et champs obligatoires", () => {
   assert.equal(f.attr("netlify-honeypot"), "bot-field");
   assert.equal(f.find('input[name="form-name"]').attr("value"), "demo");
   assert.equal(f.find('[name="bot-field"]').length, 1);
-  for (const n of ["prenom", "nom", "fonction", "structure", "email"])
+  for (const n of ["prenom", "nom", "fonction", "structure", "email", "telephone", "nombre-medecins", "message"])
     assert.ok(f.find(`[name="${n}"][required]`).length, `${n} doit être required`);
-  for (const n of ["telephone", "nombre-medecins", "message"])
-    assert.equal(f.find(`[name="${n}"][required]`).length, 0, `${n} ne doit pas être required`);
+  assert.equal(f.find("label .req").length, 8, "chaque champ porte l'astérisque");
 });
 
 test("accueil : chaque image a alt, width, height", () => {
@@ -115,7 +114,7 @@ test("accueil : balises Open Graph et JSON-LD Organization + SoftwareApplication
   assert.deepEqual(types.sort(), ["Organization", "SoftwareApplication"]);
 });
 
-test("en-tête : logo, 5 ancres, Se connecter, CTA démo, burger accessible", () => {
+test("en-tête : logo, 5 ancres, CTA démo, burger accessible, pas de « Se connecter »", () => {
   const $ = home();
   const h = $("header");
   assert.equal(h.length, 1);
@@ -125,7 +124,8 @@ test("en-tête : logo, 5 ancres, Se connecter, CTA démo, burger accessible", ()
     ["#fonctionnement", "Comment ça marche"], ["#regles", "Vos règles"], ["#profils", "Profils"],
     ["#temoignage", "Témoignage"], ["#faq", "FAQ"],
   ]);
-  assert.equal(h.find('a[href="https://dbyd.fr"]').text().trim(), "Se connecter");
+  assert.equal(h.find('a[href="https://dbyd.fr"]').length, 0);
+  assert.ok(!/Se connecter/.test(h.text()), "pas de lien « Se connecter » dans l'en-tête");
   assert.equal(h.find('a[href="#demo"]').text().trim(), "Demander une démo");
   const b = h.find("button.burger");
   assert.equal(b.attr("aria-label"), "Ouvrir le menu");
@@ -139,7 +139,8 @@ test("pied de page : logo blanc, liens, contact, mention 9troisquarts", () => {
   assert.equal(f.find('img[alt="DaybyDoc"]').length, 1);
   assert.equal(f.find('a[href="/mentions-legales"]').text().trim(), "Mentions légales");
   assert.equal(f.find('a[href="/confidentialite"]').text().trim(), "Politique de confidentialité");
-  assert.equal(f.find('a[href="https://dbyd.fr"]').text().trim(), "Se connecter");
+  assert.equal(f.find('a[href="https://dbyd.fr"]').length, 0);
+  assert.ok(!/Se connecter/.test(f.text()), "pas de lien « Se connecter » dans le pied de page");
   assert.equal(f.find('a[href="#demo"]').text().trim(), "Demander une démo");
   assert.equal(f.find('a[href="mailto:contact@daybydoc.fr"]').length, 1);
   assert.equal(f.find('a[href="mailto:contact@daybydoc.fr"]').text(), "contact@daybydoc.fr");

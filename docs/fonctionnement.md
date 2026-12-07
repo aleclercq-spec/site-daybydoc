@@ -61,7 +61,7 @@ Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans
 
 ## Comportements
 
-- **En-tête :** collant en haut. Liens d'ancre vers les sections (`scroll-padding-top` / `scroll-margin-top` pour ne pas masquer les titres), « Se connecter » vers `https://dbyd.fr`. Sous 1024 px, menu replié derrière un burger (`aria-expanded`, Échap pour fermer). Sans JavaScript, le menu reste déplié et l'en-tête n'est pas collant.
+- **En-tête :** collant en haut. Liens d'ancre vers les sections (`scroll-padding-top` / `scroll-margin-top` pour ne pas masquer les titres) (plus de lien « Se connecter », retiré le 2026-12-07). Sous 1024 px, menu replié derrière un burger (`aria-expanded`, Échap pour fermer). Sans JavaScript, le menu reste déplié et l'en-tête n'est pas collant.
 - **Barre « Demander une démo » (mobile) :** fixe en bas sous 768 px, visible une fois le hero passé et masquée quand la section `#demo` est visible.
 - **Profils :** trois blocs alternés dès 768 px (une colonne sous 1024 px) ; accordéon sous 768 px (ordre bureau, secrétariat, médecins, un seul ouvert, le premier ouvert au chargement).
 - **FAQ :** accordéon, première question ouverte, une seule ouverte à la fois, `aria-expanded`, accessible au clavier. Panneaux repliés uniquement si JavaScript est actif. Colonne de gauche collante dès 1100 px, masquée sous 768 px.
@@ -75,7 +75,7 @@ Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans
 ## Formulaire de démo
 
 - Netlify Forms : `<form name="demo" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field">` avec `form-name` caché et champ piège `bot-field`.
-- Champs : prénom, nom, fonction, structure, e-mail (obligatoires) ; téléphone, nombre de médecins, message (facultatifs). Noms envoyés à Netlify : `prenom`, `nom`, `fonction`, `structure`, `email`, `telephone`, `nombre-medecins`, `message`. Les demandes reçues avant le 2026-11-25 n'ont qu'un champ `nom` (nom et prénom ensemble).
+- Champs : les 8 champs sont obligatoires (prénom, nom, fonction, structure, e-mail, téléphone, nombre de médecins, message), chacun avec l'astérisque. Noms envoyés à Netlify : `prenom`, `nom`, `fonction`, `structure`, `email`, `telephone`, `nombre-medecins`, `message`. Les demandes reçues avant le 2026-11-25 n'ont qu'un champ `nom` (nom et prénom ensemble).
 - Validation (`src/scripts/form.ts`) : messages en français sous chaque champ, focus sur le premier champ en erreur. Un champ obligatoire rempli d'espaces est refusé. L'e-mail exige un point dans le domaine (attribut `pattern`, actif aussi sans JavaScript). `novalidate` est ajouté par le script : sans JavaScript, la validation native du navigateur reste active. Honeypot rempli : aucun envoi.
 - Après envoi : Netlify redirige vers `/merci`. Les demandes apparaissent dans Netlify > Forms ; l'e-mail de notification vers contact@dbyd.fr se règle dans l'interface Netlify (hors du code ; réglé et confirmé le 2026-11-25). Prérequis : « Form detection » activée dans Netlify > Forms, sinon l'envoi aboutit à une page introuvable ; la détection ne s'applique qu'au déploiement suivant son activation.
 

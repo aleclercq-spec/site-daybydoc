@@ -24,7 +24,6 @@ const links = [
         {links.map(([id, label]) => <a href={a(id)}>{label}</a>)}
       </nav>
       <div class="menu__actions">
-        <a class="login" href="https://dbyd.fr">Se connecter</a>
         <a class="btn btn--sm" href={a("demo")}>Demander une démo</a>
       </div>
     </div>
@@ -44,7 +43,7 @@ const links = [
   .burger { display: none; }
   .menu { display: flex; flex: 1 1 auto; align-items: center; gap: 12px 40px; flex-wrap: wrap; }
   .menu__nav { display: flex; flex-wrap: wrap; gap: 0 28px; flex: 1 1 auto; }
-  .menu__nav a, .login {
+  .menu__nav a {
     display: flex; align-items: center; min-height: 44px;
     font-size: 15px; font-weight: 500; text-decoration: none;
   }
@@ -71,6 +70,5 @@ const links = [
     :global(.js) .menu__nav { flex-direction: column; gap: 0; }
     :global(.js) .menu__actions { flex-direction: column; align-items: stretch; gap: 8px; }
     :global(.js) .menu__actions .btn { width: 100%; }
-    :global(.js) .login { justify-content: center; }
   }
 </style>
