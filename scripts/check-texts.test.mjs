@@ -14,6 +14,7 @@ export const KNOWN_DIFFS = new Set([
   "contact@dbyd.fr",
   "Se connecter",
   "Connecté à vos outils, dans le respect des règles",
+  "Votre ADOPS a ses règles. DaybyDoc les applique",
   "Votre planning ne devrait pas tenir à un tableur et à beaucoup de bonne volonté",
 ]);
 

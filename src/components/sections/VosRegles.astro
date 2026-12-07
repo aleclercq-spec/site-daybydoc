@@ -14,7 +14,7 @@ const cards = [
 <section class="section section--teal has-map" id="regles" aria-labelledby="vr-titre" style={`--map: url(\"${carte.src}\"); --map-size: auto 100%; --map-pos: right -330px top; --map-opacity: 0.32;`}>
   <div class="container">
     <div class="regles__intro">
-      <h2 id="vr-titre">Votre ADOPS a ses règles. DaybyDoc les applique<Dot /></h2>
+      <h2 id="vr-titre">Votre ADOPS a ses règles de fonctionnement. DaybyDoc les <span class="nowrap">applique<Dot /></span></h2>
       <p>Chaque ADOPS fonctionne différemment. DaybyDoc ne vous impose pas un fonctionnement : il se paramètre selon le vôtre, sur un socle déjà éprouvé par deux ADOPS.</p>
     </div>
     <div class="regles__body">
@@ -38,6 +38,7 @@ const cards = [
 </section>
 <style>
   .regles__intro { max-width: 760px; }
+  .nowrap { white-space: nowrap; }
   .regles__intro p { margin-top: 20px; font-size: 20px; line-height: 1.6; color: var(--c-muted); }
   .regles__body { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 32px; }
   .regles__cards { flex: 1.15 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }

@@ -16,6 +16,7 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## 2026-12-07
 
+- Titre « Vos règles » : « Votre ADOPS a ses règles de fonctionnement. DaybyDoc les applique » ; point orange collé au dernier mot pour ne pas se retrouver seul à la ligne sur desktop. Maquettes (Accueil-2, Mobile-2) alignées ; mis en ligne sur demande de l'utilisateur.
 - Trois titres retouchés (avant/après, comment ça marche, intégrations) et point orange écarté du « t » sur le titre des intégrations ; maquettes alignées ; mis en ligne sur demande de l'utilisateur.
 - Contact repassé à contact@dbyd.fr dans le pied de page puis dans la FAQ : plus aucune adresse @daybydoc.fr sur le site. Maquettes (Accueil-3, Mobile-3) alignées. Mis en ligne sur demande de l'utilisateur.
 - Deux retouches issues des commentaires du design : lien « Se connecter » supprimé (en-tête et pied de page), les 8 champs du formulaire obligatoires. Maquettes (Accueil, Accueil-3, Mobile-1, Mobile-3) mises à jour (design v161). Mis en ligne sur demande de l'utilisateur. Voir `decisions.md`.

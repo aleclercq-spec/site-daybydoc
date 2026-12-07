@@ -98,3 +98,13 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 **Remplace** les titres du 2026-11-25 pour ces trois sections. Écarté : élargir l'espace de tous les points (non demandé).
 
 **Coût si faux :** les autres titres gardent un point à 0,05 em, un peu plus serré ; à harmoniser si l'écart se voit ailleurs.
+
+## 2026-12-07 — Titre « Vos règles » : « règles de fonctionnement », point orange insécable
+
+**Choisi** (commentaires de l'utilisateur sur le design) : « Votre ADOPS a ses règles de fonctionnement. DaybyDoc les applique » (seule la première phrase change ; la seconde est conservée, lecture du commentaire par défaut) ; le dernier mot et le point orange sont dans un `nowrap`, car le titre plus long renvoyait le point seul à la ligne sur desktop. Maquettes alignées.
+
+**Pourquoi :** texte fourni par l'utilisateur ; un point seul sur sa ligne est disgracieux.
+
+**Remplace** le titre du 2026-11-25 pour cette section.
+
+**Coût si faux :** si le titre devait se limiter à « Votre ADOPS a ses règles de fonctionnement. », retirer la seconde phrase. Le `nowrap` ne vaut que pour ce titre ; les autres ne sont pas concernés tant qu'ils tiennent en moins de lignes.

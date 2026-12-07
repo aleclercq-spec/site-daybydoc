@@ -455,3 +455,14 @@ test("titres retouchés du 2026-12-07 : avant/après, intégrations, point orang
   assert.match($("section#integrations h2 .dot").attr("style") ?? "", /margin-left:\s*0\.14em/);
   assert.equal($("section#fonctionnement h2 .dot").attr("style") ?? "", "", "les autres points gardent l'espace par défaut");
 });
+
+test("titre « Vos règles » du 2026-12-07 : « règles de fonctionnement », point orange collé au dernier mot", () => {
+  const $ = home();
+  const h2 = $("section#regles h2");
+  assert.equal(h2.text(), "Votre ADOPS a ses règles de fonctionnement. DaybyDoc les applique");
+  const dot = h2.find(".dot");
+  assert.equal(dot.length, 1);
+  const wrap = dot.parent();
+  assert.match(wrap.attr("class") ?? "", /nowrap/, "le point et « applique » ne se séparent pas à la ligne");
+  assert.equal(wrap.text(), "applique");
+});
