@@ -12,6 +12,7 @@ const ALLOWED_ABSOLUTE = [
   "https://www.daybydoc.fr",
   "https://vimeo.com/1202756436",
   "mailto:contact@daybydoc.fr",
+  "mailto:contact@dbyd.fr",
 ];
 
 const load = (file) => cheerio.load(readFileSync(`dist/${file}`, "utf8"));
@@ -142,8 +143,9 @@ test("pied de page : logo blanc, liens, contact, mention 9troisquarts", () => {
   assert.equal(f.find('a[href="https://dbyd.fr"]').length, 0);
   assert.ok(!/Se connecter/.test(f.text()), "pas de lien « Se connecter » dans le pied de page");
   assert.equal(f.find('a[href="#demo"]').text().trim(), "Demander une démo");
-  assert.equal(f.find('a[href="mailto:contact@daybydoc.fr"]').length, 1);
-  assert.equal(f.find('a[href="mailto:contact@daybydoc.fr"]').text(), "contact@daybydoc.fr");
+  assert.equal(f.find('a[href="mailto:contact@dbyd.fr"]').length, 1);
+  assert.equal(f.find('a[href="mailto:contact@dbyd.fr"]').text(), "contact@dbyd.fr");
+  assert.equal(f.find('a[href="mailto:contact@daybydoc.fr"]').length, 0);
   assert.match(f.text(), /Conçu et maintenu par 9troisquarts\./);
   assert.match(f.text(), /Le planning des gardes pour les ADOPS, maisons médicales et associations de régulation\./);
 });

@@ -78,3 +78,13 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 **Remplace** la décision du 2026-11-23 qui prévoyait « Se connecter » vers `https://dbyd.fr` et trois champs facultatifs.
 
 **Coût si faux :** les utilisateurs existants n'ont plus de lien direct vers l'application (dbyd.fr) ; un champ obligatoire de plus peut décourager des demandes (surtout le téléphone). `check:texts` ignore « Se connecter » (`KNOWN_DIFFS`) car `kit/` le contient encore.
+
+## 2026-12-07 — Contact du pied de page : contact@dbyd.fr
+
+**Choisi** (demande de l'utilisateur) : le pied de page affiche `contact@dbyd.fr` ; la FAQ garde `contact@daybydoc.fr`.
+
+**Remplace** la décision du 2026-11-25 (contact@daybydoc.fr partout sur le site).
+
+**Pourquoi :** décidé par l'utilisateur.
+
+**Coût si faux :** deux adresses de contact différentes sur la même page (pied de page et FAQ) ; à harmoniser si ce n'est pas voulu.

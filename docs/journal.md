@@ -17,6 +17,7 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## 2026-12-07
 
+- Contact du pied de page repassé à contact@dbyd.fr (la FAQ garde contact@daybydoc.fr). Mis en ligne sur demande de l'utilisateur.
 - Deux retouches issues des commentaires du design : lien « Se connecter » supprimé (en-tête et pied de page), les 8 champs du formulaire obligatoires. Maquettes (Accueil, Accueil-3, Mobile-1, Mobile-3) mises à jour (design v161). Mis en ligne sur demande de l'utilisateur. Voir `decisions.md`.
 
 ## 2026-11-25
