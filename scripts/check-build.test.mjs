@@ -218,7 +218,7 @@ test("avant/après : tableau ARIA de 6 lignes, 2 colonnes", () => {
 test("comment ça marche : 3 étapes numérotées avec capture", () => {
   const $ = home();
   const s = $("section#fonctionnement");
-  assert.equal(s.find("h2").text(), "Un fonctionnement simple, pensé pour vous simplifier la vie");
+  assert.equal(s.find("h2").text(), "Un fonctionnement simple et intuitif");
   assert.deepEqual(s.find("ol > li h3").map((_, e) => $(e).text()).get(), [
     "Les médecins posent leurs indisponibilités.", "DaybyDoc répartit les gardes.", "La garde vit sans vous solliciter.",
   ]);
@@ -446,4 +446,12 @@ test("netlify.toml : version de Node imposée (Astro exige Node >= 22.23.4)", ()
   const m = t.match(/NODE_VERSION\s*=\s*"(\d+)/);
   assert.ok(m, "NODE_VERSION manquante dans [build.environment]");
   assert.ok(Number(m[1]) >= 22);
+});
+
+test("titres retouchés du 2026-12-07 : avant/après, intégrations, point orange écarté du « t »", () => {
+  const $ = home();
+  assert.equal($("section h2#aa-titre").text(), "Vos plannings sont trop critiques pour reposer sur un fichier Excel et beaucoup de bonne volonté");
+  assert.equal($("section#integrations h2").text(), "Connectivité, sécurité... DaybyDoc pense à tout");
+  assert.match($("section#integrations h2 .dot").attr("style") ?? "", /margin-left:\s*0\.14em/);
+  assert.equal($("section#fonctionnement h2 .dot").attr("style") ?? "", "", "les autres points gardent l'espace par défaut");
 });

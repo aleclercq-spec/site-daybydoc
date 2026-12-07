@@ -1,4 +1,7 @@
-<span class="dot" aria-hidden="true"></span>
+---
+const { space } = Astro.props;
+---
+<span class="dot" aria-hidden="true" style={space ? `margin-left: ${space}` : undefined}></span>
 <style>
   .dot {
     display: inline-block;

@@ -13,6 +13,8 @@ export const KNOWN_DIFFS = new Set([
   "Nom et prénom",
   "contact@dbyd.fr",
   "Se connecter",
+  "Connecté à vos outils, dans le respect des règles",
+  "Votre planning ne devrait pas tenir à un tableur et à beaucoup de bonne volonté",
 ]);
 
 /** Textes visibles d'une maquette .dc.html (contenu de <x-dc>, hors script/style/helmet). */

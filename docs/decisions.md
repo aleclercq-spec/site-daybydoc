@@ -88,3 +88,13 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 **Pourquoi :** décidé par l'utilisateur.
 
 **Coût si faux :** la boîte contact@daybydoc.fr, créée pour le site, n'est plus affichée ; elle reste utilisable.
+
+## 2026-12-07 — Trois titres retouchés, point orange écarté sur celui des intégrations
+
+**Choisi** (commentaires de l'utilisateur sur le design) : avant/après « Vos plannings sont trop critiques pour reposer sur un fichier Excel et beaucoup de bonne volonté » ; comment ça marche « Un fonctionnement simple et intuitif » ; intégrations « Connectivité, sécurité... DaybyDoc pense à tout » (trois points tels qu'écrits, D majuscule), avec le point orange à 0,14 em du « t » au lieu de 0,05 em. Maquettes alignées.
+
+**Pourquoi :** textes fournis par l'utilisateur ; le point était collé au « t » final de « tout ».
+
+**Remplace** les titres du 2026-11-25 pour ces trois sections. Écarté : élargir l'espace de tous les points (non demandé).
+
+**Coût si faux :** les autres titres gardent un point à 0,05 em, un peu plus serré ; à harmoniser si l'écart se voit ailleurs.
