@@ -81,10 +81,10 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 
 ## 2026-12-07 — Contact du pied de page : contact@dbyd.fr
 
-**Choisi** (demande de l'utilisateur) : le pied de page affiche `contact@dbyd.fr` ; la FAQ garde `contact@daybydoc.fr`.
+**Choisi** (demande de l'utilisateur) : le pied de page et la FAQ affichent `contact@dbyd.fr` ; plus aucune adresse `@daybydoc.fr` sur le site. Maquettes alignées.
 
 **Remplace** la décision du 2026-11-25 (contact@daybydoc.fr partout sur le site).
 
 **Pourquoi :** décidé par l'utilisateur.
 
-**Coût si faux :** deux adresses de contact différentes sur la même page (pied de page et FAQ) ; à harmoniser si ce n'est pas voulu.
+**Coût si faux :** la boîte contact@daybydoc.fr, créée pour le site, n'est plus affichée ; elle reste utilisable.

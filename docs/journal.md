@@ -5,7 +5,6 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 ## À faire / en attente
 
 - [ ] Tester un envoi réel du formulaire (prénom + nom) sur le site en ligne et vérifier l'e-mail reçu ; valider en ligne le rendu des cartes en fond et la frise sur mobile.
-- [ ] Décider si les mentions légales, la confidentialité et la notification Netlify passent aussi à contact@daybydoc.fr (elles restent sur contact@dbyd.fr).
 - [ ] Recette sur l'adresse provisoire : reste l'affichage sur iPhone, Android, tablette et ordinateur (Chrome, Safari, Firefox) et le formulaire refusé s'il manque un champ. Validés par l'utilisateur le 2026-11-24 : envoi réel du formulaire, lecture de la vidéo Vimeo, affichage mobile.
 - [ ] Netlify : domaine principal `www.daybydoc.fr` (à faire avec la bascule DNS).
 - [ ] Renseigner `[date de mise en ligne]` dans `src/content/legal/confidentialite.md` (aucun test ne bloque sa mise en ligne telle quelle).
@@ -17,7 +16,7 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## 2026-12-07
 
-- Contact du pied de page repassé à contact@dbyd.fr (la FAQ garde contact@daybydoc.fr). Mis en ligne sur demande de l'utilisateur.
+- Contact repassé à contact@dbyd.fr dans le pied de page puis dans la FAQ : plus aucune adresse @daybydoc.fr sur le site. Maquettes (Accueil-3, Mobile-3) alignées. Mis en ligne sur demande de l'utilisateur.
 - Deux retouches issues des commentaires du design : lien « Se connecter » supprimé (en-tête et pied de page), les 8 champs du formulaire obligatoires. Maquettes (Accueil, Accueil-3, Mobile-1, Mobile-3) mises à jour (design v161). Mis en ligne sur demande de l'utilisateur. Voir `decisions.md`.
 
 ## 2026-11-25
