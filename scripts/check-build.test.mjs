@@ -486,3 +486,13 @@ test("présentation : section vidéo juste sous le hero, lecteur natif sans char
   assert.ok(v.attr("aria-label"), "nom accessible sur la vidéo");
   assert.ok(existsSync("dist/video/presentation.mp4"), "fichier vidéo publié");
 });
+
+test("espace blanc réduit entre la vidéo et « Preuves » (2026-12-11) : 48 px sous la vidéo, 64 px au-dessus des preuves", () => {
+  const css = readdirSync("dist/_astro").filter((f) => f.endsWith(".css")).map((f) => readFileSync(`dist/_astro/${f}`, "utf8")).join("");
+  const home$ = home();
+  const html = home$.html();
+  const inlined = html.match(/<style[^>]*>[\s\S]*?<\/style>/g)?.join("") ?? "";
+  const all = css + inlined;
+  assert.match(all, /\.presentation\[data-astro-cid-[^\]]+\]\{padding-block:96px 48px\}|\.presentation\[data-astro-cid-[^\]]+\]\{padding-block:96px 48px;/);
+  assert.match(all, /\.preuves\[data-astro-cid-[^\]]+\]\{padding-block:64px 104px\}|\.preuves\[data-astro-cid-[^\]]+\]\{padding-block:64px 104px;/);
+});

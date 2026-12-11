@@ -115,6 +115,8 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 
 **Pourquoi :** sans son ni sous-titres, Vimeo n'apporte rien, et l'hébergement local garde la règle « aucune ressource tierce » sans élargir la CSP. `preload="none"` : rien n'est téléchargé avant le clic. Le titre « DaybyDoc en une minute » est une proposition (aucun texte fourni) ; l'affiche est la première image de la vidéo.
 
+**Ajusté le 2026-12-11 (commentaire de l'utilisateur « réduire un peu l'espace blanc ») :** 200 px de blanc entre la vidéo et « Preuves » ramenés à 112 px (48 sous la vidéo, 64 au-dessus des preuves), sur ordinateur.
+
 **Écarté :** Vimeo (service tiers, politique de confidentialité à étendre) ; remplacer le bouton de l'en-tête ; lecture automatique.
 
 **Coût si faux :** le fichier pèse dans le dépôt (7,7 Mo, définitivement dans l'historique) et dans la bande passante Netlify ; pas de débit adaptatif. Si la vidéo grossit ou est trop vue, passer à Vimeo. La section blanche est suivie de « Preuves », blanche aussi : l'alternance blanc / teal est rompue à cet endroit, séparée seulement par le filet de 1 px ; changer le fond de l'une des deux si cela se voit.

@@ -16,7 +16,7 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## 2026-12-11
 
-- Vidéo de présentation intégrée : section « DaybyDoc en une minute » juste sous le hero (fichier hébergé sur le site, lecteur natif, rien de chargé avant le clic) ; bouton corail du hero devenu « Voir la présentation » avec picto play ; « Demander une démo » reste dans l'en-tête, la barre mobile, la fin de page et le formulaire. Maquettes (Accueil, Mobile-1) alignées. À mettre en ligne sur demande de l'utilisateur. Voir `decisions.md`.
+- Vidéo de présentation intégrée : section « DaybyDoc en une minute » juste sous le hero (fichier hébergé sur le site, lecteur natif, rien de chargé avant le clic) ; bouton corail du hero devenu « Voir la présentation » avec picto play ; « Demander une démo » reste dans l'en-tête, la barre mobile, la fin de page et le formulaire. Maquettes (Accueil, Mobile-1) alignées. Blanc réduit entre la vidéo et « Preuves » (200 à 112 px). Mis en ligne sur demande de l'utilisateur. Voir `decisions.md`.
 
 ## 2026-12-07
 
