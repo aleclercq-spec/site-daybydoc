@@ -14,6 +14,10 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 - [ ] Optionnel : transférer le dépôt dans l'organisation `9troisquarts`.
 - Mineurs laissés de côté à la relecture : double décalage des ancres (`scroll-padding-top` et `scroll-margin-top`, `--header-h` mobile à 64 px pour un en-tête de 73 px) ; honeypot rempli par un remplissage automatique : le bouton ne fait rien, sans message ; canonical présente sur `/merci` et `/404` ; `check:texts` ignoré sans `kit/` et sens unique maquette vers site ; quatre messages d'erreur en `role="alert"` annoncés d'un coup.
 
+## 2026-12-11
+
+- Vidéo de présentation intégrée : section « DaybyDoc en une minute » juste sous le hero (fichier hébergé sur le site, lecteur natif, rien de chargé avant le clic) ; bouton corail du hero devenu « Voir la présentation » avec picto play ; « Demander une démo » reste dans l'en-tête, la barre mobile, la fin de page et le formulaire. Maquettes (Accueil, Mobile-1) alignées. À mettre en ligne sur demande de l'utilisateur. Voir `decisions.md`.
+
 ## 2026-12-07
 
 - Titre « Vos règles » : « Votre ADOPS a ses règles de fonctionnement. DaybyDoc les applique » ; point orange collé au dernier mot pour ne pas se retrouver seul à la ligne sur desktop. Maquettes (Accueil-2, Mobile-2) alignées ; mis en ligne sur demande de l'utilisateur.

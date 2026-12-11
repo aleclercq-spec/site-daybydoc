@@ -1,0 +1,36 @@
+---
+import { getImage } from "astro:assets";
+import Dot from "../ui/Dot.astro";
+import affiche from "../../assets/poster-presentation.png";
+
+const poster = await getImage({ src: affiche, format: "webp", width: 1280, quality: 80 });
+---
+<section class="section section--white presentation" id="presentation" aria-labelledby="pr-titre">
+  <div class="container">
+    <h2 id="pr-titre">DaybyDoc en une minute<Dot /></h2>
+    <div class="presentation__media" data-reveal>
+      <video src="/video/presentation.mp4" poster={poster.src} controls preload="none" playsinline
+        aria-label="Présentation de DaybyDoc en vidéo" width="1920" height="1080"></video>
+    </div>
+  </div>
+</section>
+<style>
+  .presentation { padding-block: 96px; }
+  .presentation__media {
+    position: relative; margin: 48px auto 0; max-width: 960px; aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg); overflow: hidden; background: var(--primary-700);
+    box-shadow: var(--shadow-card);
+  }
+  video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .presentation__media :global(.presentation__play) {
+    position: absolute; right: 24px; bottom: 24px; width: 76px; height: 76px; border-radius: 9999px;
+    border: 0; background: #fff; color: var(--primary); cursor: pointer; box-shadow: var(--shadow-card);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .presentation__media :global(.presentation__play:hover) { background: var(--primary-50); }
+  @media (max-width: 767px) {
+    .presentation { padding-block: 64px; }
+    .presentation__media { margin-top: 32px; }
+    .presentation__media :global(.presentation__play) { right: 12px; bottom: 12px; width: 56px; height: 56px; }
+  }
+</style>

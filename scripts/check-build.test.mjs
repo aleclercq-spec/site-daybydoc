@@ -161,7 +161,10 @@ test("hero : titre, surtitre, sous-titre, CTA corail, ordinateur prioritaire", (
   assert.equal($("h1 strong").text(), "vos règles");
   assert.equal(hero.find(".hero__eyebrow").text().trim(), "Logiciel de planning des gardes pour les ADOPS, maisons médicales et associations de régulation");
   assert.equal(hero.find(".hero__lead").text().trim(), "DaybyDoc se paramètre selon les règles de votre ADOPS, répartit les gardes automatiquement, gère échanges et gardes vacantes, et transmet le planning à Ordigard.");
-  assert.equal(hero.find('a.btn.btn--coral[href="#demo"]').text().trim(), "Demander une démo");
+  const cta = hero.find('a.btn.btn--coral[href="#presentation"]');
+  assert.equal(cta.text().trim(), "Voir la présentation");
+  assert.equal(cta.find('svg[aria-hidden="true"] path').length, 1, "picto play dans le bouton");
+  assert.equal(hero.find('a.btn--coral[href="#demo"]').length, 0, "plus de bouton démo dans le hero");
   assert.equal(hero.find('a[href="#temoignage"]').text().trim(), "Voir le témoignage de l'ADOPS59");
   const img = hero.find('.hero__laptop img[alt="Planning mensuel des gardes dans DaybyDoc, sur ordinateur"]');
   assert.equal(img.length, 1);
@@ -465,4 +468,21 @@ test("titre « Vos règles » du 2026-12-07 : « règles de fonctionnement », p
   const wrap = dot.parent();
   assert.match(wrap.attr("class") ?? "", /nowrap/, "le point et « applique » ne se séparent pas à la ligne");
   assert.equal(wrap.text(), "applique");
+});
+
+test("présentation : section vidéo juste sous le hero, lecteur natif sans chargement avant le clic", () => {
+  const $ = home();
+  assert.equal($("section").eq(1).attr("id"), "presentation", "juste après le hero");
+  const s = $("section#presentation");
+  assert.equal(s.attr("aria-labelledby"), "pr-titre");
+  assert.equal(s.find("h2#pr-titre").text(), "DaybyDoc en une minute");
+  const v = s.find("video");
+  assert.equal(v.length, 1);
+  assert.equal(v.attr("src"), "/video/presentation.mp4");
+  assert.equal(v.attr("preload"), "none", "rien n'est téléchargé avant le clic");
+  assert.ok(v.is("[controls]"));
+  assert.ok(!v.is("[autoplay]") && !v.is("[loop]"));
+  assert.match(v.attr("poster") ?? "", /^\/_astro\/poster-presentation\..+\.(webp|jpg|png)$/);
+  assert.ok(v.attr("aria-label"), "nom accessible sur la vidéo");
+  assert.ok(existsSync("dist/video/presentation.mp4"), "fichier vidéo publié");
 });

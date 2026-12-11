@@ -35,6 +35,7 @@ Ordre et alternance blanc / teal (`.section--white` / `.section--teal`) :
 | # | Section | id | Fond |
 |---|---|---|---|
 | 1 | Hero | `hero` | teal |
+| 1 bis | Présentation (vidéo) | `presentation` | blanc (juste après le hero) |
 | 2 | Preuves (ADOPS85, ADOPS59) | `preuves` | blanc |
 | 3 | Avant / avec DaybyDoc (carte en fond) | `avant-apres` | teal |
 | 4 | Comment ça marche (3 étapes) | `fonctionnement` | blanc |
@@ -51,7 +52,7 @@ Les textes sont ceux des maquettes, à l'identique, sauf les retouches du 2026-1
 
 ### Hero
 
-Texte à gauche (surtitre, titre 46 px avec « vos règles » en gras et bille corail, sous-titre, bouton corail « Demander une démo », lien vers le témoignage). Visuel à droite :
+Texte à gauche (surtitre, titre 46 px avec « vos règles » en gras et bille corail, sous-titre, bouton corail « Voir la présentation » avec picto play (lien d'ancre vers `#presentation`), lien « Voir le témoignage de l'ADOPS59 »). Visuel à droite :
 - la carte des secteurs (`src/assets/carte-secteurs.svg`) en SVG inline, décorative (`aria-hidden`) ;
 - un ordinateur portable dessiné en CSS avec la capture du planning (image chargée en priorité) ;
 - trois notifications : « Régulation · Nuit du samedi », « Échange accepté », « Garde vacante pourvue » ;
@@ -70,7 +71,8 @@ Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans
 - **Titres (2026-12-07) :** avant/après « Vos plannings sont trop critiques pour reposer sur un fichier Excel et beaucoup de bonne volonté » ; intégrations « Connectivité, sécurité... DaybyDoc pense à tout » (point orange écarté du « t », `<Dot space="0.14em" />`) ; « Vos règles » « Votre ADOPS a ses règles de fonctionnement. DaybyDoc les applique » (le dernier mot et le point orange sont dans un `nowrap` : le point ne passe pas seul à la ligne).
 - **Intégrations :** les 5 éléments (picto, titre, texte) sont centrés.
 - **Déploiement (frise) :** le cercle corail est sur l'étape 1 au repos ; au survol d'une étape il se déplace sur elle (l'étape 1 reprend alors la petite puce). Sur mobile, il suit l'étape touchée (le survol reste actif après un toucher). Transition coupée si l'utilisateur demande moins d'animations.
-- **Vidéo :** la vignette locale s'affiche avec un lien de repli vers Vimeo ; au clic, un script remplace le lien par un bouton, puis charge `https://player.vimeo.com/video/1202756436?dnt=1&autoplay=1` dans un iframe. Aucun cookie avant le clic.
+- **Présentation (2026-12-11) :** `src/components/sections/Presentation.astro`, titre « DaybyDoc en une minute ». Lecteur natif `<video controls preload="none" poster>` sur le fichier `public/video/presentation.mp4` (1920 × 1080, 56 s, 7,7 Mo, hébergé sur le site, sans Vimeo). Rien n'est téléchargé avant le clic. Avec JavaScript (`src/scripts/presentation.ts`), un bouton lecture blanc est posé en bas à droite de l'affiche et disparaît dès que la vidéo démarre ; sans JavaScript, les commandes natives suffisent. Pas de lecture automatique. L'affiche est `src/assets/poster-presentation.png` (première image de la vidéo), convertie en WebP par Astro. La vidéo n'a ni voix ni sous-titres (textes à l'écran, illustrations, captures).
+- **Vidéo (témoignage) :** la vignette locale s'affiche avec un lien de repli vers Vimeo ; au clic, un script remplace le lien par un bouton, puis charge `https://player.vimeo.com/video/1202756436?dnt=1&autoplay=1` dans un iframe. Aucun cookie avant le clic.
 - **Apparitions au défilement :** éléments `data-reveal` qui apparaissent en fondu. Actif seulement si le script est démarré (classe `reveal-ready`) et si l'utilisateur n'a pas demandé moins d'animations.
 
 ## Formulaire de démo
@@ -103,10 +105,11 @@ En-têtes : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`
 
 | Commande | Ce qu'elle vérifie |
 |---|---|
-| `npm run check` | build, puis les quatre contrôles ci-dessous |
+| `npm run check` | build, puis les contrôles ci-dessous |
 | `check:build` | structure de `dist/` : un seul H1, titre et description, ancres, formulaire Netlify, images avec dimensions, sections, pages, sitemap, robots, redirections, en-têtes |
 | `check:texts` | tous les textes des maquettes (`kit/`) sont présents dans la page (ignoré si `kit/` est absent) |
 | `check:form` | validation du formulaire (jsdom) |
+| `check:presentation` | bouton lecture ajouté avec JavaScript, retiré au démarrage, aucun iframe (jsdom) |
 | `check:video` | le lecteur Vimeo n'est injecté qu'au clic, avec `dnt=1` |
 | `check:reveal` | animations désactivées si le mouvement est réduit |
 | `check:requests` | en Chrome : aucune requête externe ni cookie, aucun défilement horizontal de 320 à 1440 px, géométrie du hero, en-tête non collant sans JavaScript, puces centrées, textes des étapes centrés sur mobile seulement, pictos d'intégrations centrés, cartes en fond présentes, cercle de la frise au survol (Chrome requis, hors `npm run check`) |

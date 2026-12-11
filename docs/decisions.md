@@ -108,3 +108,13 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 **Remplace** le titre du 2026-11-25 pour cette section.
 
 **Coût si faux :** si le titre devait se limiter à « Votre ADOPS a ses règles de fonctionnement. », retirer la seconde phrase. Le `nowrap` ne vaut que pour ce titre ; les autres ne sont pas concernés tant qu'ils tiennent en moins de lignes.
+
+## 2026-12-11 — Vidéo de présentation : fichier sur le site, section sous le hero, bouton du hero
+
+**Choisi** (demandes de l'utilisateur et conseils validés) : la vidéo (56 s, sans voix ni sous-titres) est hébergée sur le site (`public/video/presentation.mp4`, 7,7 Mo, copiée telle quelle, sans recompression) et lue par un `<video>` natif ; une nouvelle section « DaybyDoc en une minute » vient juste après le hero ; le bouton corail du hero devient « Voir la présentation » (picto play, ancre `#presentation`). « Demander une démo » reste dans l'en-tête, la barre mobile, le bas de page et le formulaire. Le lien « Voir le témoignage de l'ADOPS59 » est conservé.
+
+**Pourquoi :** sans son ni sous-titres, Vimeo n'apporte rien, et l'hébergement local garde la règle « aucune ressource tierce » sans élargir la CSP. `preload="none"` : rien n'est téléchargé avant le clic. Le titre « DaybyDoc en une minute » est une proposition (aucun texte fourni) ; l'affiche est la première image de la vidéo.
+
+**Écarté :** Vimeo (service tiers, politique de confidentialité à étendre) ; remplacer le bouton de l'en-tête ; lecture automatique.
+
+**Coût si faux :** le fichier pèse dans le dépôt (7,7 Mo, définitivement dans l'historique) et dans la bande passante Netlify ; pas de débit adaptatif. Si la vidéo grossit ou est trop vue, passer à Vimeo. La section blanche est suivie de « Preuves », blanche aussi : l'alternance blanc / teal est rompue à cet endroit, séparée seulement par le filet de 1 px ; changer le fond de l'une des deux si cela se voit.
