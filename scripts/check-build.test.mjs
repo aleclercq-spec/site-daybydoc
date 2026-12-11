@@ -496,3 +496,10 @@ test("espace blanc réduit entre la vidéo et « Preuves » (2026-12-11) : 48 px
   assert.match(all, /\.presentation\[data-astro-cid-[^\]]+\]\{padding-block:96px 48px\}|\.presentation\[data-astro-cid-[^\]]+\]\{padding-block:96px 48px;/);
   assert.match(all, /\.preuves\[data-astro-cid-[^\]]+\]\{padding-block:64px 104px\}|\.preuves\[data-astro-cid-[^\]]+\]\{padding-block:64px 104px;/);
 });
+
+test("Search Console : balise de vérification Google présente sur l'accueil (2026-12-11)", () => {
+  const $ = home();
+  const m = $('meta[name="google-site-verification"]');
+  assert.equal(m.length, 1);
+  assert.equal(m.attr("content"), "eNs4QfkdIMItd04DtF4vUm5ydpP73ULl3JA4Oywj5Fc");
+});

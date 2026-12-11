@@ -91,6 +91,8 @@ Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans
 
 ## SEO
 
+- **Search Console (2026-12-11) :** balise `google-site-verification` dans l'en-tête de toutes les pages (`Base.astro`), pour la propriété « préfixe d'URL » `https://www.daybydoc.fr/`. Elle doit rester en place : la retirer ferait perdre la vérification. Valeur publique, pas un secret.
+
 - Title `DaybyDoc - Planning des gardes ADOPS et maisons médicales`, meta description, canonical sans `index.html`, Open Graph, `twitter:card`.
 - Données structurées Organization (9troisquarts) et SoftwareApplication (DaybyDoc) sur l'accueil.
 - `sitemap-index.xml` généré (sans `/merci` ni `/404`), `robots.txt`, `og-image.png` (1200 × 630, générée par `npm run og`).
