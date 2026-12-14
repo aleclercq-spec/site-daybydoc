@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import * as cheerio from "cheerio";
 
-const TITLE = "DaybyDoc - Planning des gardes ADOPS et maisons médicales";
+const TITLE =
+  "Logiciel de planning de garde de régulation et permanence des soins (ADOPS, maisons médicales, médecins mobiles)";
 const DESCRIPTION =
-  "Planning des gardes pour ADOPS, maisons médicales et associations de régulation : répartition automatique selon vos règles, échanges et gardes vacantes.";
+  "Planning des gardes pour la permanence des soins et la régulation : ADOPS, maisons médicales, médecins mobiles... Répartition automatique selon vos règles, échanges et gardes vacantes.";
 const ALLOWED_ABSOLUTE = [
   "https://dbyd.fr",
   "https://9tq.fr",

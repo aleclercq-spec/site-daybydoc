@@ -120,3 +120,10 @@ Format : **date, titre** — choix — pourquoi — ce qui a été écarté — 
 **Écarté :** Vimeo (service tiers, politique de confidentialité à étendre) ; remplacer le bouton de l'en-tête ; lecture automatique.
 
 **Coût si faux :** le fichier pèse dans le dépôt (7,7 Mo, définitivement dans l'historique) et dans la bande passante Netlify ; pas de débit adaptatif. Si la vidéo grossit ou est trop vue, passer à Vimeo. La section blanche est suivie de « Preuves », blanche aussi : l'alternance blanc / teal est rompue à cet endroit, séparée seulement par le filet de 1 px ; changer le fond de l'une des deux si cela se voit.
+
+## 2026-12-14 — Title et description visant « permanence des soins » et « régulation »
+
+Choix : title `Logiciel de planning de garde de régulation et permanence des soins (ADOPS, maisons médicales, médecins mobiles)` ; description `Planning des gardes pour la permanence des soins et la régulation : ADOPS, maisons médicales, médecins mobiles... Répartition automatique selon vos règles, échanges et gardes vacantes.` Remplace le title `DaybyDoc - Planning des gardes ADOPS et maisons médicales` et l'ancienne description (décision du 2026-11-23).
+Pourquoi : le site remontait sur « planning de garde ADOPS » mais pas sur « permanence des soins » ni « régulation », absents du title et de la description. Le title est le levier de référencement le plus fort.
+Écarté : garder « DaybyDoc » dans le title (il l'allonge ; la marque ressort du domaine).
+Coût si c'est faux : le title fait 114 caractères, Google n'en affiche qu'environ 60 et peut le réécrire ; la parenthèse est coupée dans les résultats. Ces requêtes sont très concurrentielles (ARS, sites institutionnels) : le gain n'est pas garanti et prendra des semaines. Les points de suspension de la description sont voulus par l'utilisateur.

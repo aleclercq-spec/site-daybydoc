@@ -14,6 +14,10 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 - [ ] Optionnel : transférer le dépôt dans l'organisation `9troisquarts`.
 - Mineurs laissés de côté à la relecture : double décalage des ancres (`scroll-padding-top` et `scroll-margin-top`, `--header-h` mobile à 64 px pour un en-tête de 73 px) ; honeypot rempli par un remplissage automatique : le bouton ne fait rien, sans message ; canonical présente sur `/merci` et `/404` ; `check:texts` ignoré sans `kit/` et sens unique maquette vers site ; quatre messages d'erreur en `role="alert"` annoncés d'un coup.
 
+## 2026-12-14
+
+- Référencement : title et description de la page d'accueil réécrits pour viser « permanence des soins » et « régulation » (le site remontait déjà sur « planning de garde ADOPS »). Titre proposé par l'utilisateur, avec « ADOPS » en majuscules et sans points de suspension ; points de suspension ajoutés après « médecins mobiles » dans la description à sa demande. Branche `feat/titre-seo`. Pistes restantes proposées : « permanence des soins » dans le texte du hero, deux questions de FAQ (régulation, PDSA), pages dédiées.
+
 ## 2026-12-11
 
 - Domaine principal Netlify passé sur `www.daybydoc.fr` par l'utilisateur (`daybydoc.fr` redirige vers `www`). Balise de vérification Google Search Console ajoutée et mise en ligne ; reste à l'utilisateur : valider dans la Search Console, envoyer `https://www.daybydoc.fr/sitemap-index.xml`, demander l'indexation de l'accueil, ouvrir Bing Webmaster Tools.
