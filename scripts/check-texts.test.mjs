@@ -15,6 +15,7 @@ export const KNOWN_DIFFS = new Set([
   "Se connecter",
   "Connecté à vos outils, dans le respect des règles",
   "Votre ADOPS a ses règles. DaybyDoc les applique",
+  "Logiciel de planning des gardes pour les ADOPS, maisons médicales et associations de régulation",
   "Votre planning ne devrait pas tenir à un tableur et à beaucoup de bonne volonté",
 ]);
 

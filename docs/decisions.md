@@ -127,3 +127,10 @@ Choix : title `Logiciel de planning de garde de régulation et permanence des so
 Pourquoi : le site remontait sur « planning de garde ADOPS » mais pas sur « permanence des soins » ni « régulation », absents du title et de la description. Le title est le levier de référencement le plus fort.
 Écarté : garder « DaybyDoc » dans le title (il l'allonge ; la marque ressort du domaine).
 Coût si c'est faux : le title fait 114 caractères, Google n'en affiche qu'environ 60 et peut le réécrire ; la parenthèse est coupée dans les résultats. Ces requêtes sont très concurrentielles (ARS, sites institutionnels) : le gain n'est pas garanti et prendra des semaines. Les points de suspension de la description sont voulus par l'utilisateur.
+
+## 2026-12-14 — Hero et FAQ enrichis pour « permanence des soins » et « régulation »
+
+Choix : surtitre du hero reformulé avec « de permanence des soins » ; deux questions ajoutées en fin de FAQ (« DaybyDoc gère-t-il le planning de la régulation médicale ? », « Qu'est-ce que la permanence des soins ambulatoire (PDSA) ? »). Textes rédigés par Claude à la demande de l'utilisateur, absents des maquettes ; les faits viennent du site (plannings distincts, témoignage ADOPS59) et de la définition courante de la PDSA.
+Pourquoi : ces expressions n'apparaissaient presque nulle part dans le texte visible ; une FAQ reprend les formulations des requêtes réelles.
+Écarté : mettre les questions en tête (la première reste ouverte par défaut, sur l'adaptation à l'ADOPS) ; données structurées FAQ (non faites pour l'instant) ; pages dédiées (à valider).
+Coût si c'est faux : textes à faire relire par l'utilisateur (définition PDSA en particulier) ; maquettes et site divergent sur ces deux points, `check:texts` n'est pas touché (il ne compare que les textes des maquettes).

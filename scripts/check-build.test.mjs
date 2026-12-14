@@ -160,7 +160,7 @@ test("hero : titre, surtitre, sous-titre, CTA corail, ordinateur prioritaire", (
   assert.equal(hero.attr("aria-labelledby"), "hero-titre");
   assert.equal($("h1#hero-titre").text().replace(/\s+/g, " ").trim(), "Vos gardes médicales, réparties en un clic, selon vos règles");
   assert.equal($("h1 strong").text(), "vos règles");
-  assert.equal(hero.find(".hero__eyebrow").text().trim(), "Logiciel de planning des gardes pour les ADOPS, maisons médicales et associations de régulation");
+  assert.equal(hero.find(".hero__eyebrow").text().trim(), "Logiciel de planning des gardes de permanence des soins pour les ADOPS, maisons médicales et associations de régulation");
   assert.equal(hero.find(".hero__lead").text().trim(), "DaybyDoc se paramètre selon les règles de votre ADOPS, répartit les gardes automatiquement, gère échanges et gardes vacantes, et transmet le planning à Ordigard.");
   const cta = hero.find('a.btn.btn--coral[href="#presentation"]');
   assert.equal(cta.text().trim(), "Voir la présentation");
@@ -322,20 +322,31 @@ const QUESTIONS = [
   "Combien de temps faut-il pour démarrer ?",
   "Que se passe-t-il si nous avons besoin d'une évolution ?",
   "Nous avons un besoin très particulier. Pouvez-vous le développer ?",
+  "DaybyDoc gère-t-il le planning de la régulation médicale ?",
+  "Qu'est-ce que la permanence des soins ambulatoire (PDSA) ?",
 ];
 
-test("faq : 7 questions, première ouverte, boutons reliés à leur panneau", () => {
+test("faq : 9 questions, première ouverte, boutons reliés à leur panneau", () => {
   const $ = home();
   const s = $("section#faq");
   assert.equal(s.find("h2").text(), "Questions fréquentes");
   const btns = s.find("h3 > button[aria-expanded]");
   assert.deepEqual(btns.map((_, e) => $(e).text().trim()).get(), QUESTIONS);
-  assert.deepEqual(btns.map((_, e) => $(e).attr("aria-expanded")).get(), ["true", "false", "false", "false", "false", "false", "false"]);
+  assert.deepEqual(btns.map((_, e) => $(e).attr("aria-expanded")).get(), ["true", "false", "false", "false", "false", "false", "false", "false", "false"]);
   btns.each((_, b) => {
     const panel = $(`#${$(b).attr("aria-controls")}`);
     assert.equal(panel.length, 1);
     assert.equal(panel.attr("aria-labelledby"), $(b).attr("id"));
   });
+});
+
+test("faq : réponses sur la régulation et la permanence des soins (référencement)", () => {
+  const $ = home();
+  const panels = $("section#faq .faq__panel").map((_, e) => $(e).text()).get();
+  assert.match(panels[7], /régulation/);
+  assert.match(panels[7], /ADOPS59/);
+  assert.match(panels[8], /soins non programmés/);
+  assert.match(panels[8], /nuits, week-ends et jours fériés/);
 });
 
 test("faq : colonne gauche avec rassurances et contact", () => {

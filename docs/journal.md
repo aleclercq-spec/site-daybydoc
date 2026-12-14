@@ -16,6 +16,8 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## 2026-12-14
 
+- Référencement, suite (branche `feat/seo-contenu`) : surtitre du hero « Logiciel de planning des gardes de permanence des soins pour les ADOPS, maisons médicales et associations de régulation » ; deux questions ajoutées à la FAQ (régulation médicale ; PDSA), en fin de liste. Une seule demande d'indexation à faire dans la Search Console après la mise en ligne. Reste : pages dédiées (non lancées, plan à valider).
+
 - Référencement : title et description de la page d'accueil réécrits pour viser « permanence des soins » et « régulation » (le site remontait déjà sur « planning de garde ADOPS »). Titre proposé par l'utilisateur, avec « ADOPS » en majuscules et sans points de suspension ; points de suspension ajoutés après « médecins mobiles » dans la description à sa demande. Branche `feat/titre-seo`. Pistes restantes proposées : « permanence des soins » dans le texte du hero, deux questions de FAQ (régulation, PDSA), pages dédiées.
 
 ## 2026-12-11
