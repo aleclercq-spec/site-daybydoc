@@ -4,7 +4,19 @@ import Dot from "../ui/Dot.astro";
 import affiche from "../../assets/poster-presentation.png";
 
 const poster = await getImage({ src: affiche, format: "webp", width: 1280, quality: 80 });
+const videoLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "DaybyDoc en une minute",
+  description: "Présentation en vidéo de DaybyDoc, le logiciel de planning des gardes pour la permanence des soins et la régulation. Vidéo sans voix : texte, illustrations et captures d'écran.",
+  contentUrl: "https://www.daybydoc.fr/video/presentation.mp4",
+  thumbnailUrl: new URL(poster.src, "https://www.daybydoc.fr").href,
+  duration: "PT56S",
+  uploadDate: "2026-12-11",
+  inLanguage: "fr",
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(videoLd)} />
 <section class="section section--white presentation" id="presentation" aria-labelledby="pr-titre">
   <div class="container">
     <h2 id="pr-titre">DaybyDoc en une minute<Dot /></h2>

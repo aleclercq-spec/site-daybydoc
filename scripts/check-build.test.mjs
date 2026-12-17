@@ -112,7 +112,36 @@ test("accueil : balises Open Graph et JSON-LD Organization + SoftwareApplication
   assert.equal($('meta[property="og:image"]').attr("content"), "https://www.daybydoc.fr/og-image.png");
   assert.equal($('meta[property="og:title"]').attr("content"), TITLE);
   const types = $('script[type="application/ld+json"]').map((_, e) => JSON.parse($(e).text())["@type"]).get();
-  assert.deepEqual(types.sort(), ["Organization", "SoftwareApplication"]);
+  assert.deepEqual(types.sort(), ["FAQPage", "Organization", "SoftwareApplication", "VideoObject"]);
+});
+
+function jsonLd($, type) {
+  return $('script[type="application/ld+json"]').map((_, e) => JSON.parse($(e).text())).get().find((o) => o["@type"] === type);
+}
+
+test("données structurées : Organization renvoie vers la page LinkedIn de 9troisquarts", () => {
+  assert.deepEqual(jsonLd(home(), "Organization").sameAs, ["https://www.linkedin.com/company/9troisquarts/"]);
+});
+
+test("données structurées : FAQPage reprend exactement les questions et réponses affichées", () => {
+  const $ = home();
+  const faq = jsonLd($, "FAQPage");
+  const shown = $("section#faq .faq__item").map((_, e) => [[$(e).find("h3 button").text().trim(), $(e).find(".faq__panel").text().trim()]]).get();
+  assert.equal(faq.mainEntity.length, 9);
+  assert.deepEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), shown);
+  assert.ok(faq.mainEntity.every((q) => q["@type"] === "Question" && q.acceptedAnswer["@type"] === "Answer"));
+});
+
+test("données structurées : VideoObject de la présentation", () => {
+  const $ = home();
+  const v = jsonLd($, "VideoObject");
+  assert.equal(v.name, "DaybyDoc en une minute");
+  assert.equal(v.contentUrl, "https://www.daybydoc.fr/video/presentation.mp4");
+  assert.match(v.thumbnailUrl, /^https:\/\/www\.daybydoc\.fr\/_astro\/poster-presentation\..+\.webp$/);
+  assert.equal(v.thumbnailUrl.replace("https://www.daybydoc.fr", ""), $("section#presentation video").attr("poster"));
+  assert.equal(v.duration, "PT56S");
+  assert.equal(v.uploadDate, "2026-12-11");
+  assert.ok(v.description.length > 40);
 });
 
 test("en-tête : logo, 5 ancres, CTA démo, burger accessible, pas de « Se connecter »", () => {

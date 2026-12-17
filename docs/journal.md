@@ -14,6 +14,10 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 - [ ] Optionnel : transférer le dépôt dans l'organisation `9troisquarts`.
 - Mineurs laissés de côté à la relecture : double décalage des ancres (`scroll-padding-top` et `scroll-margin-top`, `--header-h` mobile à 64 px pour un en-tête de 73 px) ; honeypot rempli par un remplissage automatique : le bouton ne fait rien, sans message ; canonical présente sur `/merci` et `/404` ; `check:texts` ignoré sans `kit/` et sens unique maquette vers site ; quatre messages d'erreur en `role="alert"` annoncés d'un coup.
 
+## 2026-12-17
+
+- Données structurées ajoutées sur la branche `feat/donnees-structurees` : FAQPage (9 questions), VideoObject (vidéo de présentation), `sameAs` LinkedIn 9troisquarts dans Organization. Analyse du concurrent Planali (planali.fr) : title/description/h1 sur « régulation » et « PDSA », 4 articles de fond sous `/ressources`, FAQPage et Article en JSON-LD, 9 pages indexables contre 3 ici. Prochain chantier : 2-3 articles de contenu, plan à valider avec l'utilisateur.
+
 ## 2026-12-14
 
 - Référencement, suite (branche `feat/seo-contenu`) : surtitre du hero « Logiciel de planning des gardes de permanence des soins pour les ADOPS, maisons médicales et associations de régulation » ; deux questions ajoutées à la FAQ (régulation médicale ; PDSA), en fin de liste. Une seule demande d'indexation à faire dans la Search Console après la mise en ligne. Reste : pages dédiées (non lancées, plan à valider).

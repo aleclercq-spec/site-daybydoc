@@ -134,3 +134,10 @@ Choix : surtitre du hero reformulé avec « de permanence des soins » ; deux qu
 Pourquoi : ces expressions n'apparaissaient presque nulle part dans le texte visible ; une FAQ reprend les formulations des requêtes réelles.
 Écarté : mettre les questions en tête (la première reste ouverte par défaut, sur l'adaptation à l'ADOPS) ; données structurées FAQ (non faites pour l'instant) ; pages dédiées (à valider).
 Coût si c'est faux : textes à faire relire par l'utilisateur (définition PDSA en particulier) ; maquettes et site divergent sur ces deux points, `check:texts` n'est pas touché (il ne compare que les textes des maquettes).
+
+## 2026-12-17 — Données structurées : FAQ, vidéo, lien LinkedIn de l'entreprise
+
+Choix : FAQPage et VideoObject ajoutés à l'accueil ; `sameAs` de l'Organization = `https://www.linkedin.com/company/9troisquarts/` (adresse nettoyée : l'utilisateur a fourni `/about/?viewAsMember=true`, qui est un lien de navigation propre à son compte).
+Pourquoi : aider Google et les moteurs d'IA à comprendre la page ; le concurrent Planali en publie. La FAQ est générée depuis les mêmes données que l'affichage pour que le JSON-LD ne contienne jamais un texte absent de la page (règle de Google).
+Écarté : profils personnels (Person) des fondateurs, publiés dans le code de la page, à décider par eux ; page LinkedIn DaybyDoc (n'existe pas ou non fournie).
+Coût si c'est faux : Google a restreint l'affichage enrichi des FAQ (2023) : gain direct limité. Durée et date de la vidéo sont en dur et deviennent fausses si la vidéo est remplacée.

@@ -94,7 +94,7 @@ Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans
 - **Search Console (2026-12-11) :** balise `google-site-verification` dans l'en-tête de toutes les pages (`Base.astro`), pour la propriété « préfixe d'URL » `https://www.daybydoc.fr/`. Elle doit rester en place : la retirer ferait perdre la vérification. Valeur publique, pas un secret.
 
 - Title `Logiciel de planning de garde de régulation et permanence des soins (ADOPS, maisons médicales, médecins mobiles)` (mots-clés visés en tête ; Google n'affiche qu'environ 60 caractères), meta description alignée (permanence des soins, régulation), canonical sans `index.html`, Open Graph, `twitter:card`.
-- Données structurées Organization (9troisquarts) et SoftwareApplication (DaybyDoc) sur l'accueil.
+- Données structurées (JSON-LD) sur l'accueil : Organization (9troisquarts, avec `sameAs` vers sa page LinkedIn entreprise) et SoftwareApplication (DaybyDoc) dans `Base.astro` ; FAQPage générée par `Faq.astro` à partir des mêmes questions que l'affichage (aucune dérive possible) ; VideoObject généré par `Presentation.astro` (durée `PT56S` et date `2026-12-11` écrites en dur : à mettre à jour si la vidéo change). Aucune donnée de personne.
 - `sitemap-index.xml` généré (sans `/merci` ni `/404`), `robots.txt`, `og-image.png` (1200 × 630, générée par `npm run og`).
 - `/merci` et `/404` en `noindex`.
 - `_redirects` : `/home`, `/cart`, `/search` vers `/` (anciennes adresses Squarespace).

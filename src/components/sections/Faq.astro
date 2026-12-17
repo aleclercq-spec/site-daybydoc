@@ -12,12 +12,18 @@ const faq = [
   ["DaybyDoc gère-t-il le planning de la régulation médicale ?", "Oui. Garde de secteur, médecins mobiles et régulation sont des plannings distincts, chacun avec ses médecins, ses créneaux et ses règles. L'ADOPS59 organise sa régulation médicale avec DaybyDoc depuis plus de trois ans."],
   ["Qu'est-ce que la permanence des soins ambulatoire (PDSA) ?", "C'est l'organisation des gardes des médecins libéraux qui assurent les soins non programmés quand les cabinets sont fermés : soirs, nuits, week-ends et jours fériés. DaybyDoc construit et fait vivre ce planning de gardes pour les ADOPS et les maisons médicales."],
 ];
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+};
 const reassurances = [
   { title: "Opérationnel en un à deux mois", text: "Du cadrage à la première période de garde.", icon: '<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>' },
   { title: "Accompagné de bout en bout", text: "Paramétrage, formation et suivi par notre équipe.", icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>' },
   { title: "Données protégées", text: "Conformité RGPD, connexion par e-CPS.", icon: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>' },
 ];
 ---
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 <section class="section section--teal" id="faq" aria-labelledby="faq-titre">
   <div class="container faq">
     <div class="faq__side">
