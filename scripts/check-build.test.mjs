@@ -240,7 +240,7 @@ test("preuves : deux articles ADOPS85 et ADOPS59 avec leurs chiffres", () => {
   const s = $("section#preuves");
   assert.equal(s.find("h2").length, 1);
   assert.deepEqual(s.find("article h3").map((_, e) => $(e).text()).get(), ["ADOPS85 - Vendée", "ADOPS59 - Nord"]);
-  assert.deepEqual(s.find("article .stat__num").map((_, e) => $(e).text()).get(), ["+500", "11", "3", "50", "3"]);
+  assert.deepEqual(s.find("article .stat__num").map((_, e) => $(e).text()).get(), ["+500", "+15", "3", "50", "3"]);
 });
 
 test("avant/après : tableau ARIA de 6 lignes, 2 colonnes", () => {
