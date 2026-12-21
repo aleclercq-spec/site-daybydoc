@@ -1,0 +1,102 @@
+---
+import Base from "./Base.astro";
+import Dot from "../components/ui/Dot.astro";
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  tag: string;
+  lead: string;
+  others: { slug: string; title: string }[];
+}
+const { slug, title, description, tag, lead, others } = Astro.props;
+const site = "https://www.daybydoc.fr";
+const url = `${site}/guides/${slug}`;
+const published = "2026-12-21";
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  inLanguage: "fr",
+  datePublished: published,
+  dateModified: published,
+  author: { "@type": "Organization", name: "DaybyDoc", url: `${site}/` },
+  publisher: { "@type": "Organization", name: "9troisquarts", url: "https://9tq.fr", sameAs: ["https://www.linkedin.com/company/9troisquarts/"] },
+  mainEntityOfPage: url,
+};
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: `${site}/` },
+    { "@type": "ListItem", position: 2, name: "Guides", item: `${site}/guides` },
+    { "@type": "ListItem", position: 3, name: title, item: url },
+  ],
+};
+---
+<Base title={`${title} - DaybyDoc`} description={description} extraLd={[article, breadcrumb]}>
+  <div>
+    <article class="guide container" aria-labelledby="guide-titre">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/guides">Guides</a> <span aria-hidden="true">›</span> <span>{tag}</span></nav>
+      <p><span class="guide-tag">{tag}</span></p>
+      <h1 id="guide-titre">{title}<Dot /></h1>
+      <p class="guide__by">Par l'équipe DaybyDoc · Publié le 21 décembre 2026</p>
+      <p class="guide__lead">{lead}</p>
+      <div class="guide__body"><slot /></div>
+    </article>
+    <section class="cta" aria-labelledby="cta-titre">
+      <div class="container cta__inner">
+        <div>
+          <p class="cta__title" id="cta-titre">Vous gérez plusieurs plannings ?</p>
+          <p class="cta__text">Voyons ensemble comment DaybyDoc s'adapte à votre ADOPS.</p>
+        </div>
+        <a class="btn btn--md cta__btn" href="/#demo">Demander une démo</a>
+      </div>
+    </section>
+    <section class="more container" aria-label="À lire aussi">
+      <p class="more__title">À lire aussi</p>
+      {others.map((o) => <a href={`/guides/${o.slug}`}>{o.title}</a>)}
+    </section>
+  </div>
+</Base>
+<style>
+  .guide { max-width: 760px; padding: 72px var(--gutter) 96px; }
+  .crumbs { font-size: 14px; color: var(--neutral-6); }
+  .crumbs a { color: var(--primary); text-decoration: none; }
+  .guide > p:first-of-type { margin-top: 28px; }
+  :global(.guide-tag) {
+    display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 9999px;
+    background: var(--primary-50); color: var(--primary); font-size: 13px; font-weight: 600;
+  }
+  h1 { margin-top: 18px; font-size: 40px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: var(--primary); }
+  .guide__by { margin-top: 22px; font-size: 14px; color: var(--neutral-6); }
+  .guide__lead { margin-top: 28px; font-size: 20px; line-height: 1.6; font-weight: 500; color: var(--primary-800); }
+  .guide__body :global(h2) { margin-top: 56px; font-size: 28px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--primary); }
+  .guide__body :global(p) { margin-top: 18px; font-size: 18px; line-height: 1.7; color: var(--neutral-7); }
+  .guide__body :global(ul), .guide__body :global(ol) { margin-top: 22px; padding-left: 22px; font-size: 18px; line-height: 1.65; color: var(--neutral-7); }
+  .guide__body :global(ul) { list-style: disc; }
+  .guide__body :global(ol) { list-style: decimal; }
+  .guide__body :global(li) { margin-top: 14px; padding-left: 4px; }
+  .guide__body :global(li)::marker { color: var(--coral); font-weight: 600; }
+  .cta { background: var(--primary); padding: 72px var(--gutter); }
+  .cta__inner { max-width: 760px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding: 0; }
+  .cta__title { font-size: 28px; line-height: 1.3; font-weight: 500; color: #fff; }
+  .cta__text { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--primary-100); }
+  .cta__btn { background: #fff; color: var(--primary); font-weight: 600; }
+  .cta__btn:hover { background: var(--primary-50); color: var(--primary); }
+  .more { max-width: 760px; padding: 56px var(--gutter) 72px; display: flex; flex-direction: column; gap: 6px; }
+  .more__title { font-size: 18px; font-weight: 600; color: var(--primary-800); }
+  .more a { display: flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--primary); }
+  @media (max-width: 767px) {
+    .guide { padding-block: 48px 64px; }
+    h1 { font-size: 28px; line-height: 1.25; }
+    .guide__lead { font-size: 18px; }
+    .guide__body :global(h2) { margin-top: 40px; font-size: 24px; }
+    .guide__body :global(p), .guide__body :global(ul), .guide__body :global(ol) { font-size: 17px; }
+    .cta { padding-block: 56px; }
+    .cta__title { font-size: 24px; }
+    .cta__btn { width: 100%; justify-content: center; }
+  }
+</style>

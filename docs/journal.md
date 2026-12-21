@@ -14,6 +14,12 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 - [ ] Optionnel : transférer le dépôt dans l'organisation `9troisquarts`.
 - Mineurs laissés de côté à la relecture : double décalage des ancres (`scroll-padding-top` et `scroll-margin-top`, `--header-h` mobile à 64 px pour un en-tête de 73 px) ; honeypot rempli par un remplissage automatique : le bouton ne fait rien, sans message ; canonical présente sur `/merci` et `/404` ; `check:texts` ignoré sans `kit/` et sens unique maquette vers site ; quatre messages d'erreur en `role="alert"` annoncés d'un coup.
 
+## 2026-12-21
+
+- Rubrique « Guides » créée sur la branche `feat/guides` (empilée sur `feat/donnees-structurees`, donc la mise en ligne de l'une emporte l'autre) : maquettes d'abord (4 planches ajoutées au design : rubrique et page de contenu, ordinateur et mobile, + lien Guides dans menu et pied de page), puis site. Trois contenus rédigés avec l'utilisateur (lexique, étude de cas multi-plannings en restant générique sur l'ADOPS85, guide « sept questions »). Nom « Guides » choisi parce que « Ressources » est celui de Planali.
+- À arbitrer : l'étude de cas dit « plus de 15 plannings » (texte validé par l'utilisateur) alors que la section Preuves de l'accueil affiche « 11 plannings interdépendants » pour l'ADOPS85. Les maquettes de la rubrique reprennent encore « plus de dix » : à resynchroniser.
+- À faire ensuite : liens depuis l'accueil vers les guides (FAQ, section Vos règles), mise à jour des maquettes avec les textes finaux, demande d'indexation des nouvelles pages dans la Search Console après mise en ligne.
+
 ## 2026-12-17
 
 - Données structurées ajoutées sur la branche `feat/donnees-structurees` : FAQPage (9 questions), VideoObject (vidéo de présentation), `sameAs` LinkedIn 9troisquarts dans Organization. Analyse du concurrent Planali (planali.fr) : title/description/h1 sur « régulation » et « PDSA », 4 articles de fond sous `/ressources`, FAQPage et Article en JSON-LD, 9 pages indexables contre 3 ici. Prochain chantier : 2-3 articles de contenu, plan à valider avec l'utilisateur.

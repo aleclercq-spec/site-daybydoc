@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from "astro:content";
+import Guide from "../../layouts/Guide.astro";
+
+export async function getStaticPaths() {
+  const all = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, others: all.filter((o) => o.id !== entry.id).map((o) => ({ slug: o.id, title: o.data.title })) },
+  }));
+}
+const { entry, others } = Astro.props;
+const { Content } = await render(entry);
+---
+<Guide slug={entry.id} title={entry.data.title} description={entry.data.description} tag={entry.data.tag} lead={entry.data.lead} others={others}>
+  <Content />
+</Guide>

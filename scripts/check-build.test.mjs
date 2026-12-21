@@ -15,13 +15,18 @@ const ALLOWED_ABSOLUTE = [
   "mailto:contact@dbyd.fr",
 ];
 
+const GUIDES = [
+  { slug: "lexique-permanence-des-soins", tag: "Lexique", h1: "Lexique de la permanence des soins : PDSA, ADOPS, SAS, CPTS, MSP…" },
+  { slug: "planning-de-garde-multi-plannings", tag: "Étude de cas", h1: "Plannings de garde multiples, créneaux différents : une complexité que DaybyDoc sait gérer" },
+  { slug: "choisir-logiciel-planning-de-garde", tag: "Guide", h1: "Logiciel de planning de garde : standard, paramétrable ou sur-mesure ? Les sept questions à poser avant de choisir" },
+];
 const load = (file) => cheerio.load(readFileSync(`dist/${file}`, "utf8"));
 const home = () => load("index.html");
 
 test("pages et fichiers de sortie présents", () => {
   for (const f of [
     "index.html", "merci.html", "mentions-legales.html", "confidentialite.html",
-    "404.html", "sitemap-index.xml", "robots.txt", "_redirects", "og-image.png",
+    "404.html", "guides.html", ...GUIDES.map((g) => `guides/${g.slug}.html`), "sitemap-index.xml", "robots.txt", "_redirects", "og-image.png",
   ]) assert.ok(existsSync(`dist/${f}`), `dist/${f} manquant`);
 });
 
@@ -144,7 +149,7 @@ test("données structurées : VideoObject de la présentation", () => {
   assert.ok(v.description.length > 40);
 });
 
-test("en-tête : logo, 5 ancres, CTA démo, burger accessible, pas de « Se connecter »", () => {
+test("en-tête : logo, 5 ancres + lien Guides, CTA démo, burger accessible, pas de « Se connecter »", () => {
   const $ = home();
   const h = $("header");
   assert.equal(h.length, 1);
@@ -152,7 +157,7 @@ test("en-tête : logo, 5 ancres, CTA démo, burger accessible, pas de « Se conn
   const nav = h.find('nav[aria-label="Sections de la page"] a').map((_, a) => [[$(a).attr("href"), $(a).text().trim()]]).get();
   assert.deepEqual(nav, [
     ["#fonctionnement", "Comment ça marche"], ["#regles", "Vos règles"], ["#profils", "Profils"],
-    ["#temoignage", "Témoignage"], ["#faq", "FAQ"],
+    ["#temoignage", "Témoignage"], ["#faq", "FAQ"], ["/guides", "Guides"],
   ]);
   assert.equal(h.find('a[href="https://dbyd.fr"]').length, 0);
   assert.ok(!/Se connecter/.test(h.text()), "pas de lien « Se connecter » dans l'en-tête");
@@ -443,11 +448,12 @@ test("merci et 404 : titre, retour accueil, ancres du menu absolues hors accueil
   assert.equal(n("h1").text(), "Page introuvable");
   assert.equal(n('main a[href="/"]').text().trim(), "Retour à l'accueil");
   assert.deepEqual(n('header nav[aria-label="Sections de la page"] a').map((_, a) => n(a).attr("href")).get(),
-    ["/#fonctionnement", "/#regles", "/#profils", "/#temoignage", "/#faq"]);
+    ["/#fonctionnement", "/#regles", "/#profils", "/#temoignage", "/#faq", "/guides"]);
 });
 
-test("sitemap : accueil et pages légales, sans merci ni 404", () => {
+test("sitemap : accueil, pages légales et guides, sans merci ni 404", () => {
   const files = readFileSync("dist/sitemap-0.xml", "utf8");
+  for (const u of ["/guides<", ...GUIDES.map((g) => `/guides/${g.slug}<`)]) assert.match(files, new RegExp(u));
   assert.match(files, /https:\/\/www\.daybydoc\.fr\/<\/loc>/);
   assert.match(files, /\/mentions-legales</);
   assert.match(files, /\/confidentialite</);
@@ -543,4 +549,67 @@ test("Search Console : balise de vérification Google présente sur l'accueil (2
   const m = $('meta[name="google-site-verification"]');
   assert.equal(m.length, 1);
   assert.equal(m.attr("content"), "eNs4QfkdIMItd04DtF4vUm5ydpP73ULl3JA4Oywj5Fc");
+});
+
+// --- Rubrique Guides ---
+const ld = ($, type) => $('script[type="application/ld+json"]').map((_, e) => JSON.parse($(e).text())).get().filter((o) => o["@type"] === type);
+
+test("guides : page rubrique, une carte par contenu, fil d'Ariane, lien de menu actif", () => {
+  const $ = load("guides.html");
+  assert.equal($("h1").length, 1);
+  assert.equal($("h1").text(), "Guides");
+  assert.equal($('link[rel="canonical"]').attr("href"), "https://www.daybydoc.fr/guides");
+  assert.match($("title").text(), /Guides/);
+  const cards = $("main article").map((_, a) => [[$(a).find(".guide-tag").text().trim(), $(a).find("h2 a").attr("href"), $(a).find("h2").text().trim()]]).get();
+  assert.deepEqual(cards, GUIDES.map((g) => [g.tag, `/guides/${g.slug}`, g.h1]));
+  assert.equal($('main nav[aria-label="Fil d\'Ariane"] a[href="/"]').length, 1);
+  assert.equal($('header nav a[href="/guides"]').attr("aria-current"), "page");
+  assert.equal(ld($, "BreadcrumbList")[0].itemListElement.length, 2);
+});
+
+for (const g of GUIDES) {
+  test(`guide « ${g.slug} » : h1, canonical, Article, fil d'Ariane, appel à l'action, à lire aussi`, () => {
+    const $ = load(`guides/${g.slug}.html`);
+    assert.equal($("h1").length, 1);
+    assert.equal($("h1").text().trim(), g.h1);
+    assert.equal($('link[rel="canonical"]').attr("href"), `https://www.daybydoc.fr/guides/${g.slug}`);
+    assert.equal($(".guide-tag").first().text().trim(), g.tag);
+    const art = ld($, "Article")[0];
+    assert.equal(art.headline, g.h1);
+    assert.equal(art.datePublished, "2026-12-21");
+    assert.equal(art.author.name, "DaybyDoc");
+    assert.equal(art.publisher.name, "9troisquarts");
+    assert.equal(art.mainEntityOfPage, `https://www.daybydoc.fr/guides/${g.slug}`);
+    const crumbs = ld($, "BreadcrumbList")[0].itemListElement.map((i) => i.item);
+    assert.deepEqual(crumbs, ["https://www.daybydoc.fr/", "https://www.daybydoc.fr/guides", `https://www.daybydoc.fr/guides/${g.slug}`]);
+    assert.equal($('main nav[aria-label="Fil d\'Ariane"] a').map((_, a) => $(a).attr("href")).get().join("|"), "/|/guides");
+    assert.equal($('main a[href="/#demo"]').text().trim(), "Demander une démo");
+    const others = $('main section[aria-label="À lire aussi"] a').map((_, a) => $(a).attr("href")).get();
+    assert.deepEqual(others, GUIDES.filter((o) => o.slug !== g.slug).map((o) => `/guides/${o.slug}`));
+    assert.ok(!/\[à valider/.test($("main").text()), "marqueur [à valider] resté dans le texte");
+    assert.equal($('header nav a[href="/guides"]').attr("aria-current"), "page");
+  });
+}
+
+test("guides : contenu des trois textes validés", () => {
+  const lex = load(`guides/${GUIDES[0].slug}.html`);
+  const terms = lex("main article h2").map((_, e) => lex(e).text().trim()).get();
+  assert.deepEqual(terms, ["ADOPS", "ARS", "CDOM", "CPTS", "Garde de secteur", "Garde vacante", "Maison médicale de garde (MMG)", "Médecin mobile", "MSP", "Ordigard", "PDSA", "Régulation médicale libérale", "SAMU", "SAS", "Tableau de garde"]);
+  const cas = load(`guides/${GUIDES[1].slug}.html`);
+  assert.match(cas("main article").text(), /ADOPS85 gère plus de 15 plannings/);
+  assert.match(cas("main article").text(), /du principe d’équité et sans doublon/);
+  assert.equal(cas("main article h2").length, 5);
+  const guide = load(`guides/${GUIDES[2].slug}.html`);
+  assert.equal(guide("main article ol > li").length, 7);
+  assert.equal(guide("main article ul > li").length, 3);
+  assert.match(guide("main article ol > li").first().text(), /adapter votre organisation à l’outil/);
+});
+
+test("guides : lien « Guides » dans le menu (accueil) et le pied de page (partout)", () => {
+  for (const f of ["index.html", "guides.html", "merci.html", "mentions-legales.html"]) {
+    const $ = load(f);
+    assert.equal($('header nav[aria-label="Sections de la page"] a[href="/guides"]').text().trim(), "Guides", f);
+    assert.equal($('footer nav a[href="/guides"]').text().trim(), "Guides", f);
+  }
+  assert.equal(home()('header nav a[aria-current]').length, 0);
 });

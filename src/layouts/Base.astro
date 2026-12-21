@@ -13,6 +13,7 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   jsonLd?: boolean;
+  extraLd?: object[];
   stickyCta?: boolean;
 }
 const {
@@ -22,6 +23,7 @@ const {
   noindex = false,
   ogImage = "https://www.daybydoc.fr/og-image.png",
   jsonLd = false,
+  extraLd = [],
   stickyCta = false,
 } = Astro.props;
 
@@ -77,6 +79,7 @@ const software = {
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(software)} />}
+    {extraLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>

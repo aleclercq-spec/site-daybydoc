@@ -5,7 +5,7 @@
 ## Vue d'ensemble
 
 - **Technique :** site statique Astro 7 (CSS natif, JavaScript minimal sans framework), images optimisées par `astro:assets` (WebP), polices Poppins hébergées (`public/fonts`, 400/500/600/700, `font-display: swap`).
-- **Pages :** `/` (accueil), `/merci`, `/mentions-legales`, `/confidentialite`, `/404`. Sortie en `dist/<page>.html` (`build.format: "file"`, `trailingSlash: "never"`).
+- **Pages :** `/` (accueil), `/guides` (rubrique) et `/guides/<slug>` (3 contenus), `/merci`, `/mentions-legales`, `/confidentialite`, `/404`. Sortie en `dist/<page>.html` (`build.format: "file"`, `trailingSlash: "never"`).
 - **Hébergement :** Netlify (projet `daybydoc`, équipe `tiers`), déployé à chaque push sur `main` du dépôt `aleclercq-spec/site-daybydoc` (premier déploiement réussi, confirmé par l'utilisateur le 2026-11-24). Domaine cible `www.daybydoc.fr` (DNS chez OVH, pas encore basculé).
 - **Aucun cookie, aucun outil de mesure, aucune ressource tierce au chargement.** Le seul service externe est le lecteur Vimeo, chargé après un clic.
 
@@ -19,8 +19,9 @@ src/
     ui/              Dot (bille corail), BrowserFrame, PhoneFrame
     sections/        une section de l'accueil par fichier
   content/legal/     mentions-legales.md, confidentialite.md (collection Astro "legal")
-  layouts/           Base.astro (head, SEO, JSON-LD, en-tête, pied de page), Legal.astro
-  pages/             index, merci, mentions-legales, confidentialite, 404
+  content/guides/    un fichier .md par guide (collection "guides" : title, description, tag, order, summary, lead)
+  layouts/           Base.astro (head, SEO, JSON-LD, en-tête, pied de page), Legal.astro, Guide.astro (page de contenu)
+  pages/             index, guides/index, guides/[slug], merci, mentions-legales, confidentialite, 404
   scripts/           nav, profils, video, faq, form, reveal, main (point d'entrée)
   styles/            tokens.css, fonts.css, base.css
 public/              _redirects, robots.txt, og-image.png, favicon.svg, fonts/
@@ -59,6 +60,14 @@ Texte à gauche (surtitre, titre 46 px avec « vos règles » en gras et bille c
 - en bas, sur toute la largeur, le bandeau des quatre activités (Régulation, Gardes de secteur, Maisons médicales de garde, Médecins mobiles).
 
 Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans un écran 1440 × 900 avec l'en-tête) ; de 768 à 1279 px visuel sous le texte, trois notifications ; < 768 px texte, puis visuel (deux notifications seulement), puis bandeau sur deux colonnes. La carte ne passe jamais sous le texte, ni les notifications ni l'ordinateur sur la pastille centrale de la régulation (vérifié par `check:requests`).
+
+## Rubrique Guides (2026-12-21)
+
+- **`/guides`** : titre, introduction, une carte par contenu (étiquette, titre, résumé, « Lire »), fil d'Ariane. Lien « Guides » en dernier dans le menu (toutes pages, page courante marquée `aria-current` + soulignement corail) et dans le pied de page.
+- **`/guides/<slug>`** (layout `Guide.astro`) : fil d'Ariane, étiquette, h1 avec bille corail, signature « Par l'équipe DaybyDoc · Publié le 21 décembre 2026 », chapeau, texte Markdown, bandeau « Demander une démo » (vers `/#demo`, bouton blanc sur fond teal) et « À lire aussi » (les deux autres contenus).
+- **Contenus** : `lexique-permanence-des-soins` (Lexique, 15 entrées en h2), `planning-de-garde-multi-plannings` (Étude de cas), `choisir-logiciel-planning-de-garde` (Guide, 7 questions). Textes relus et validés par l'utilisateur le 2026-12-21 dans un document de relecture ; ils ne viennent pas des maquettes de l'accueil.
+- **SEO** : title « <titre> - DaybyDoc », description propre à chaque page, canonical, JSON-LD `Article` (auteur DaybyDoc, éditeur 9troisquarts, date) et `BreadcrumbList`, présence dans le sitemap.
+- **Date** : `datePublished` et la date affichée sont écrites en dur dans `Guide.astro` (une seule date pour les trois contenus) ; à rendre variable par contenu au prochain ajout.
 
 ## Comportements
 
@@ -108,7 +117,7 @@ En-têtes : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`
 | Commande | Ce qu'elle vérifie |
 |---|---|
 | `npm run check` | build, puis les contrôles ci-dessous |
-| `check:build` | structure de `dist/` : un seul H1, titre et description, ancres, formulaire Netlify, images avec dimensions, sections, pages, sitemap, robots, redirections, en-têtes |
+| `check:build` | structure de `dist/` (dont la rubrique Guides : cartes, h1, Article, fil d'Ariane, liens de menu et pied de page, sitemap) : un seul H1, titre et description, ancres, formulaire Netlify, images avec dimensions, sections, pages, sitemap, robots, redirections, en-têtes |
 | `check:texts` | tous les textes des maquettes (`kit/`) sont présents dans la page (ignoré si `kit/` est absent) |
 | `check:form` | validation du formulaire (jsdom) |
 | `check:presentation` | bouton lecture ajouté avec JavaScript, retiré au démarrage, aucun iframe (jsdom) |

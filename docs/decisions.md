@@ -141,3 +141,10 @@ Choix : FAQPage et VideoObject ajoutés à l'accueil ; `sameAs` de l'Organizatio
 Pourquoi : aider Google et les moteurs d'IA à comprendre la page ; le concurrent Planali en publie. La FAQ est générée depuis les mêmes données que l'affichage pour que le JSON-LD ne contienne jamais un texte absent de la page (règle de Google).
 Écarté : profils personnels (Person) des fondateurs, publiés dans le code de la page, à décider par eux ; page LinkedIn DaybyDoc (n'existe pas ou non fournie).
 Coût si c'est faux : Google a restreint l'affichage enrichi des FAQ (2023) : gain direct limité. Durée et date de la vidéo sont en dur et deviennent fausses si la vidéo est remplacée.
+
+## 2026-12-21 — Rubrique « Guides » plutôt que blog ou « Ressources »
+
+Choix : rubrique `/guides` (lexique, étude de cas, guide pour choisir un outil), signée « l'équipe DaybyDoc », ajoutée au menu et au pied de page ; maquettes ajoutées au design avant le site.
+Pourquoi : du contenu de fond rattrape le concurrent Planali (4 articles, 9 pages indexables contre 3) sur « permanence des soins » et « régulation » ; ces contenus ne se périment pas, un blog daté sans suite ferait abandonné. « Ressources » est le nom de Planali, « Guides » est clair et proche des requêtes. Signature organisation : un nom de personne apparaîtrait publiquement dans le code de la page (accord requis).
+Écarté : blog, « En savoir plus » (libellé de lien), « Repères » et « Comprendre » (plus vagues) ; article expliquant la PDSA (les lecteurs la connaissent) ; promettre « tout est paramétrable » (une partie des règles est fixée par type de planning d'après la lecture du code).
+Coût si c'est faux : 3 pages à entretenir ; l'équité est calculée par planning (pas sur tous les plannings d'un médecin), le texte ne promet donc qu'un objectif ; les comportements décrits viennent d'une lecture du code, pas d'un test dans l'application (à vérifier avant d'insister) ; une seule date de publication codée en dur.

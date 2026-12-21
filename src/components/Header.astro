@@ -10,6 +10,7 @@ const links = [
   ["temoignage", "Témoignage"],
   ["faq", "FAQ"],
 ] as const;
+const inGuides = /^\/guides(\/|$)/.test(Astro.url.pathname.replace(/\.html$/, ""));
 ---
 <header class="site-header">
   <div class="container site-header__inner">
@@ -22,6 +23,7 @@ const links = [
     <div class="menu" id="menu">
       <nav class="menu__nav" aria-label="Sections de la page">
         {links.map(([id, label]) => <a href={a(id)}>{label}</a>)}
+        <a href="/guides" aria-current={inGuides ? "page" : undefined}>Guides</a>
       </nav>
       <div class="menu__actions">
         <a class="btn btn--sm" href={a("demo")}>Demander une démo</a>
@@ -49,6 +51,7 @@ const links = [
   }
   .menu__nav a { color: var(--neutral-7); }
   .menu__nav a:hover { color: var(--primary); }
+  .menu__nav a[aria-current] { color: var(--primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--coral); }
   .menu__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 
   /* En dessous de 1024 px : menu replié (si JavaScript actif).

@@ -149,7 +149,7 @@ try {
   }
 
   // 3. Pas de défilement horizontal
-  for (const path of ["/", "/merci", "/mentions-legales", "/confidentialite", "/introuvable"]) {
+  for (const path of ["/", "/merci", "/mentions-legales", "/confidentialite", "/introuvable", "/guides", "/guides/planning-de-garde-multi-plannings", "/guides/lexique-permanence-des-soins"]) {
     for (const width of [320, 390, 768, 900, 1024, 1100, 1440]) {
       const p = await browser.newPage();
       await p.setViewport({ width, height: 900 });
@@ -159,7 +159,7 @@ try {
       await p.close();
     }
   }
-  if (!failures.length) ok("aucun défilement horizontal (35 combinaisons page x largeur)");
+  if (!failures.length) ok("aucun défilement horizontal (56 combinaisons page x largeur)");
 } finally {
   await browser.close();
   stop();
