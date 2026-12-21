@@ -584,6 +584,7 @@ for (const g of GUIDES) {
     assert.deepEqual(crumbs, ["https://www.daybydoc.fr/", "https://www.daybydoc.fr/guides", `https://www.daybydoc.fr/guides/${g.slug}`]);
     assert.equal($('main nav[aria-label="Fil d\'Ariane"] a').map((_, a) => $(a).attr("href")).get().join("|"), "/|/guides");
     assert.equal($('main a[href="/#demo"]').text().trim(), "Demander une démo");
+    assert.equal($("main .cta__title").text().trim(), "Votre organisation est complexe et multiplanning ?");
     const others = $('main section[aria-label="À lire aussi"] a').map((_, a) => $(a).attr("href")).get();
     assert.deepEqual(others, GUIDES.filter((o) => o.slug !== g.slug).map((o) => `/guides/${o.slug}`));
     assert.ok(!/\[à valider/.test($("main").text()), "marqueur [à valider] resté dans le texte");
@@ -599,6 +600,7 @@ test("guides : contenu des trois textes validés", () => {
   assert.match(cas("main article").text(), /ADOPS85 gère plus de 15 plannings/);
   assert.match(cas("main article").text(), /du principe d’équité et sans doublon/);
   assert.equal(cas("main article h2").length, 5);
+  assert.match(cas("main article").text(), /notre équipe l’étudie\./);
   const guide = load(`guides/${GUIDES[2].slug}.html`);
   assert.equal(guide("main article ol > li").length, 7);
   assert.equal(guide("main article ul > li").length, 3);

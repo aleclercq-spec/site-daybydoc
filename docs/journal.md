@@ -16,6 +16,8 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## 2026-12-21
 
+- Retouches faites par l'utilisateur dans les maquettes Guides reportées sur le site (branche `fix/guides-textes`) : bandeau « Votre organisation est complexe et multiplanning ? » et « notre équipe l'étudie ». Maquettes resynchronisées avec les textes finaux (+15 plannings, équité, puces).
+
 - Rubrique « Guides » créée sur la branche `feat/guides` (empilée sur `feat/donnees-structurees`, donc la mise en ligne de l'une emporte l'autre) : maquettes d'abord (4 planches ajoutées au design : rubrique et page de contenu, ordinateur et mobile, + lien Guides dans menu et pied de page), puis site. Trois contenus rédigés avec l'utilisateur (lexique, étude de cas multi-plannings en restant générique sur l'ADOPS85, guide « sept questions »). Nom « Guides » choisi parce que « Ressources » est celui de Planali.
 - Chiffre ADOPS85 aligné sur l'étude de cas (« plus de 15 plannings ») : la section Preuves de l'accueil affiche désormais « +15 » au lieu de « 11 » (demande de l'utilisateur ; « +15 » plutôt que « 15 » pour rester cohérent avec « plus de 15 »). Les maquettes (Preuves, planches Guides) affichent encore l'ancien chiffre : à resynchroniser.
 - À faire ensuite : liens depuis l'accueil vers les guides (FAQ, section Vos règles), mise à jour des maquettes avec les textes finaux, demande d'indexation des nouvelles pages dans la Search Console après mise en ligne.

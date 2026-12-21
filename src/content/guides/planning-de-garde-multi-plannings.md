@@ -28,4 +28,4 @@ Le moins de gardes vacantes possible, dans le respect du règlement, du principe
 
 ## Quand le standard ne suffit pas
 
-Quand une ADOPS a une règle qui n’existe pas dans l’outil, notre équipe peut l’étudier. Quand elle peut servir à d’autres ADOPS, elle rejoint le socle ; sinon, elle se développe sur devis.
+Quand une ADOPS a une règle qui n’existe pas dans l’outil, notre équipe l’étudie. Quand elle peut servir à d’autres ADOPS, elle rejoint le socle ; sinon, elle se développe sur devis.
