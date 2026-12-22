@@ -145,7 +145,7 @@ test("données structurées : VideoObject de la présentation", () => {
   assert.match(v.thumbnailUrl, /^https:\/\/www\.daybydoc\.fr\/_astro\/poster-presentation\..+\.webp$/);
   assert.equal(v.thumbnailUrl.replace("https://www.daybydoc.fr", ""), $("section#presentation video").attr("poster"));
   assert.equal(v.duration, "PT56S");
-  assert.equal(v.uploadDate, "2026-12-11");
+  assert.equal(v.uploadDate, "2026-12-11T00:00:00+01:00");
   assert.ok(v.description.length > 40);
 });
 

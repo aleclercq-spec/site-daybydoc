@@ -14,6 +14,10 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 - [ ] Optionnel : transférer le dépôt dans l'organisation `9troisquarts`.
 - Mineurs laissés de côté à la relecture : double décalage des ancres (`scroll-padding-top` et `scroll-margin-top`, `--header-h` mobile à 64 px pour un en-tête de 73 px) ; honeypot rempli par un remplissage automatique : le bouton ne fait rien, sans message ; canonical présente sur `/merci` et `/404` ; `check:texts` ignoré sans `kit/` et sens unique maquette vers site ; quatre messages d'erreur en `role="alert"` annoncés d'un coup.
 
+## 2026-12-22
+
+- Alerte Search Console (non critique) sur la vidéo : `uploadDate` sans heure ni fuseau. Corrigé en `2026-12-11T00:00:00+01:00` (branche `fix/video-uploaddate`) ; après mise en ligne, lancer « Valider la correction » dans la Search Console.
+
 ## 2026-12-21
 
 - Retouches faites par l'utilisateur dans les maquettes Guides reportées sur le site (branche `fix/guides-textes`) : bandeau « Votre organisation est complexe et multiplanning ? » et « notre équipe l'étudie ». Maquettes resynchronisées avec les textes finaux (+15 plannings, équité, puces).
