@@ -4,6 +4,8 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## À faire / en attente
 
+- [ ] Vidéo de présentation : fournir une version sans ADOPS59 ni Ordigard et avec +15 plannings, puis `AFFICHER_PRESENTATION = true`.
+- [ ] Republier l'ADOPS59 quand l'utilisateur le demande : `AFFICHER_ADOPS59 = true`.
 - [ ] Tester un envoi réel du formulaire (prénom + nom) sur le site en ligne et vérifier l'e-mail reçu ; valider en ligne le rendu des cartes en fond et la frise sur mobile.
 - [ ] Recette sur l'adresse provisoire : reste l'affichage sur iPhone, Android, tablette et ordinateur (Chrome, Safari, Firefox) et le formulaire refusé s'il manque un champ. Validés par l'utilisateur le 2026-11-24 : envoi réel du formulaire, lecture de la vidéo Vimeo, affichage mobile.
 - [ ] Netlify : domaine principal `www.daybydoc.fr` (à faire avec la bascule DNS).
@@ -13,6 +15,12 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 - [ ] Décider si le bouton corail du hero doit s'étendre aux autres boutons.
 - [ ] Optionnel : transférer le dépôt dans l'organisation `9troisquarts`.
 - Mineurs laissés de côté à la relecture : double décalage des ancres (`scroll-padding-top` et `scroll-margin-top`, `--header-h` mobile à 64 px pour un en-tête de 73 px) ; honeypot rempli par un remplissage automatique : le bouton ne fait rien, sans message ; canonical présente sur `/merci` et `/404` ; `check:texts` ignoré sans `kit/` et sens unique maquette vers site ; quatre messages d'erreur en `role="alert"` annoncés d'un coup.
+
+## 2026-12-23
+
+- Livraison des retraits ci-dessous par la branche `fix/masquer-references`, fusionnée dans `main` (accord de l'utilisateur) ; le lot référencement reste à part.
+- Références à l'ADOPS59 masquées par le réglage `AFFICHER_ADOPS59` (`src/reglages.mjs`). Vidéo de présentation masquée aussi (`AFFICHER_PRESENTATION`), car elle montre l'ADOPS59 et Ordigard ; bouton du hero vers la demande de démo.
+- Toutes les mentions d'Ordigard retirées du site : section Intégrations (4 éléments), hero, FAQ (8 questions), lexique (14 entrées), et texte prévu du guide « Tableau de garde ».
 
 ## 2026-12-22
 

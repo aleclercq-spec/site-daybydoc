@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Dot from "../ui/Dot.astro";
+import { AFFICHER_ADOPS59 } from "../../reglages.mjs";
 import photo from "../../assets/photo-equipe-9troisquarts.jpg";
 import logo9 from "../../assets/logo-9troisquarts.png";
 ---
@@ -8,7 +9,7 @@ import logo9 from "../../assets/logo-9troisquarts.png";
   <div class="container equipe">
     <div class="equipe__text">
       <h2 id="eq-titre">Pensé avec des médecins, développé par des spécialistes<Dot /></h2>
-      <p>DaybyDoc a été conçu avec les médecins et les équipes de l'ADOPS59, puis de l'ADOPS85, qui organisent leurs gardes avec l'outil au quotidien. Il est développé et maintenu par 9troisquarts, agence de développement de la métropole lilloise : une équipe de 15 personnes qui construit des applications métier depuis 2010. Concrètement, ce sont des interlocuteurs que vous connaissez, un support qui répond, et un outil qui continue d'évoluer avec vos besoins. Et quand un besoin sort du cadre, nous savons aussi le développer.</p>
+      <p>DaybyDoc a été conçu avec {AFFICHER_ADOPS59 ? "les médecins et les équipes de l'ADOPS59, puis de l'ADOPS85" : "des médecins et des équipes d'ADOPS"}, qui organisent leurs gardes avec l'outil au quotidien. Il est développé et maintenu par 9troisquarts, agence de développement de la métropole lilloise : une équipe de 15 personnes qui construit des applications métier depuis 2010. Concrètement, ce sont des interlocuteurs que vous connaissez, un support qui répond, et un outil qui continue d'évoluer avec vos besoins. Et quand un besoin sort du cadre, nous savons aussi le développer.</p>
       <a class="equipe__link" href="https://9tq.fr">Découvrir 9troisquarts<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
     </div>
     <div class="equipe__visual">

@@ -1,6 +1,6 @@
 ---
 title: "Lexique de la permanence des soins : PDSA, ADOPS, SAS, CPTS, MSP…"
-description: "Les principaux sigles de la permanence des soins en quelques mots : PDSA, ADOPS, ARS, CPTS, MSP, SAS, régulation médicale libérale, Ordigard."
+description: "Les principaux sigles de la permanence des soins en quelques mots : PDSA, ADOPS, ARS, CPTS, MSP, SAS, régulation médicale libérale."
 tag: Lexique
 order: 1
 summary: "Les sigles de la permanence des soins en quelques mots, pour ceux qui arrivent dans un bureau d’ADOPS ou une structure de garde."
@@ -41,10 +41,6 @@ Médecin de garde qui se déplace au domicile des patients.
 ## MSP
 
 Maison de santé pluriprofessionnelle. Structure où exercent plusieurs professionnels de santé, qui peut aussi participer à l’organisation des gardes.
-
-## Ordigard
-
-Outil de l’Ordre des médecins pour déposer les tableaux de garde. DaybyDoc transmet le planning à Ordigard sans ressaisie.
 
 ## PDSA
 

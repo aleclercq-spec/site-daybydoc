@@ -36,14 +36,14 @@ Ordre et alternance blanc / teal (`.section--white` / `.section--teal`) :
 | # | Section | id | Fond |
 |---|---|---|---|
 | 1 | Hero | `hero` | teal |
-| 1 bis | Présentation (vidéo) | `presentation` | blanc (juste après le hero) |
-| 2 | Preuves (ADOPS85, ADOPS59) | `preuves` | blanc |
+| 1 bis | Présentation (vidéo), masquée | `presentation` | blanc (juste après le hero) |
+| 2 | Preuves (ADOPS85 ; ADOPS59 masquée) | `preuves` | blanc |
 | 3 | Avant / avec DaybyDoc (carte en fond) | `avant-apres` | teal |
 | 4 | Comment ça marche (3 étapes) | `fonctionnement` | blanc |
 | 5 | Vos règles (carte en fond) | `regles` | teal |
 | 6 | Profils (médecins, bureau, secrétariat) | `profils` | blanc |
 | 7 | Intégrations et sécurité | `integrations` | teal |
-| 8 | Témoignage (vidéo) | `temoignage` | blanc |
+| 8 | Témoignage (vidéo), masqué avec l'ADOPS59 | `temoignage` | blanc |
 | 9 | Équipe 9troisquarts | `equipe` | teal |
 | 10 | Déploiement (5 étapes) | `deploiement` | blanc |
 | 11 | FAQ | `faq` | teal |
@@ -53,7 +53,7 @@ Les textes sont ceux des maquettes, à l'identique, sauf les retouches du 2026-1
 
 ### Hero
 
-Texte à gauche (surtitre, titre 46 px avec « vos règles » en gras et bille corail, sous-titre, bouton corail « Voir la présentation » avec picto play (lien d'ancre vers `#presentation`), lien « Voir le témoignage de l'ADOPS59 »). Visuel à droite :
+Texte à gauche (surtitre, titre 46 px avec « vos règles » en gras et bille corail, sous-titre, bouton corail « Voir la présentation » avec picto play (lien d'ancre vers `#presentation`), remplacé par « Demander une démo » vers `#demo` tant que la vidéo est masquée, lien « Voir le témoignage de l'ADOPS59 », masqué avec l'ADOPS59). Visuel à droite :
 - la carte des secteurs (`src/assets/carte-secteurs.svg`) en SVG inline, décorative (`aria-hidden`) ;
 - un ordinateur portable dessiné en CSS avec la capture du planning (image chargée en priorité) ;
 - trois notifications : « Régulation · Nuit du samedi », « Échange accepté », « Garde vacante pourvue » ;
@@ -65,7 +65,7 @@ Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans
 
 - **`/guides`** : titre, introduction, une carte par contenu (étiquette, titre, résumé, « Lire »), fil d'Ariane. Lien « Guides » en dernier dans le menu (toutes pages, page courante marquée `aria-current` + soulignement corail) et dans le pied de page.
 - **`/guides/<slug>`** (layout `Guide.astro`) : fil d'Ariane, étiquette, h1 avec bille corail, signature « Par l'équipe DaybyDoc · Publié le 21 décembre 2026 », chapeau, texte Markdown, bandeau « Demander une démo » (vers `/#demo`, bouton blanc sur fond teal) et « À lire aussi » (les deux autres contenus).
-- **Contenus** : `lexique-permanence-des-soins` (Lexique, 15 entrées en h2), `planning-de-garde-multi-plannings` (Étude de cas), `choisir-logiciel-planning-de-garde` (Guide, 7 questions). Textes relus et validés par l'utilisateur le 2026-12-21 dans un document de relecture ; ils ne viennent pas des maquettes de l'accueil.
+- **Contenus** : `lexique-permanence-des-soins` (Lexique, 14 entrées en h2), `planning-de-garde-multi-plannings` (Étude de cas), `choisir-logiciel-planning-de-garde` (Guide, 7 questions). Textes relus et validés par l'utilisateur le 2026-12-21 dans un document de relecture ; ils ne viennent pas des maquettes de l'accueil.
 - **SEO** : title « <titre> - DaybyDoc », description propre à chaque page, canonical, JSON-LD `Article` (auteur DaybyDoc, éditeur 9troisquarts, date) et `BreadcrumbList`, présence dans le sitemap.
 - **Date** : `datePublished` et la date affichée sont écrites en dur dans `Guide.astro` (une seule date pour les trois contenus) ; à rendre variable par contenu au prochain ajout.
 
@@ -74,13 +74,15 @@ Mises en page : ≥ 1280 px côte à côte (hero de 809 px de haut, compris dans
 - **En-tête :** collant en haut. Liens d'ancre vers les sections (`scroll-padding-top` / `scroll-margin-top` pour ne pas masquer les titres) (plus de lien « Se connecter », retiré le 2026-12-07). Sous 1024 px, menu replié derrière un burger (`aria-expanded`, Échap pour fermer). Sans JavaScript, le menu reste déplié et l'en-tête n'est pas collant.
 - **Barre « Demander une démo » (mobile) :** fixe en bas sous 768 px, visible une fois le hero passé et masquée quand la section `#demo` est visible.
 - **Profils :** trois blocs alternés dès 768 px (une colonne sous 1024 px) ; accordéon sous 768 px (ordre bureau, secrétariat, médecins, un seul ouvert, le premier ouvert au chargement).
-- **FAQ :** 9 questions, dont deux ajoutées le 2026-12-14 pour le référencement (régulation médicale ; permanence des soins ambulatoire, PDSA). Accordéon, première question ouverte, une seule ouverte à la fois, `aria-expanded`, accessible au clavier. Panneaux repliés uniquement si JavaScript est actif. Colonne de gauche collante dès 1100 px, masquée sous 768 px.
+- **FAQ :** 8 questions, dont deux ajoutées le 2026-12-14 pour le référencement (régulation médicale ; permanence des soins ambulatoire, PDSA). Accordéon, première question ouverte, une seule ouverte à la fois, `aria-expanded`, accessible au clavier. Panneaux repliés uniquement si JavaScript est actif. Colonne de gauche collante dès 1100 px, masquée sous 768 px.
 - **Comment ça marche :** dans chaque étape, de haut en bas : puce numérotée (centrée, un trait de chaque côté), titre, capture, paragraphe. Titre de la section : « Un fonctionnement simple et intuitif ». Sous 768 px, le titre et le paragraphe de chaque étape sont centrés ; au-dessus ils restent à gauche.
 - **Cartes en fond (avant/après, vos règles) :** la carte des secteurs, variante décorative `src/assets/carte-fond.svg` (sans pastilles ni icônes), posée en fond de section par la classe `.has-map` (`src/styles/base.css`) et les variables `--map`, `--map-size`, `--map-pos`, `--map-opacity` réglées dans chaque section. En CSS uniquement : rien dans le HTML, donc ignorée des lecteurs d'écran ; sans interaction. Sections en `overflow: hidden`.
 - **Titres (2026-12-07) :** avant/après « Vos plannings sont trop critiques pour reposer sur un fichier Excel et beaucoup de bonne volonté » ; intégrations « Connectivité, sécurité... DaybyDoc pense à tout » (point orange écarté du « t », `<Dot space="0.14em" />`) ; « Vos règles » « Votre ADOPS a ses règles de fonctionnement. DaybyDoc les applique » (le dernier mot et le point orange sont dans un `nowrap` : le point ne passe pas seul à la ligne).
-- **Intégrations :** les 5 éléments (picto, titre, texte) sont centrés.
+- **Intégrations :** les 4 éléments (picto, titre, texte) sont centrés, sur 4 colonnes (2 sous 1100 px, 1 sous 768 px).
 - **Déploiement (frise) :** le cercle corail est sur l'étape 1 au repos ; au survol d'une étape il se déplace sur elle (l'étape 1 reprend alors la petite puce). Sur mobile, il suit l'étape touchée (le survol reste actif après un toucher). Transition coupée si l'utilisateur demande moins d'animations.
-- **Présentation (2026-12-11) :** `src/components/sections/Presentation.astro`, titre « DaybyDoc en une minute ». Lecteur natif `<video controls preload="none" poster>` sur le fichier `public/video/presentation.mp4` (1920 × 1080, 56 s, 7,7 Mo, hébergé sur le site, sans Vimeo). Rien n'est téléchargé avant le clic. Avec JavaScript (`src/scripts/presentation.ts`), un bouton lecture blanc est posé en bas à droite de l'affiche et disparaît dès que la vidéo démarre ; sans JavaScript, les commandes natives suffisent. Pas de lecture automatique. Sur ordinateur, le blanc entre la vidéo et « Preuves » est réduit : 48 px sous la vidéo, 64 px au-dessus des preuves (64 px de chaque côté sur mobile). L'affiche est `src/assets/poster-presentation.png` (première image de la vidéo), convertie en WebP par Astro. La vidéo n'a ni voix ni sous-titres (textes à l'écran, illustrations, captures).
+- **Vidéo de présentation masquée :** `AFFICHER_PRESENTATION` dans `src/reglages.mjs`, à `false` depuis le 2026-12-23. À `false` : section et VideoObject absents, `presentation.mp4` retiré de `dist/` après la construction (`astro.config.mjs`), bouton du hero vers `#demo`, blanc au-dessus de « Preuves » remis à 104 px sur ordinateur. Pour republier : `true`, après avoir remplacé la vidéo, son affiche, sa durée et sa date.
+- **Présentation (2026-12-11), quand elle est affichée :** `src/components/sections/Presentation.astro`, titre « DaybyDoc en une minute ». Lecteur natif `<video controls preload="none" poster>` sur le fichier `public/video/presentation.mp4` (1920 × 1080, 56 s, 7,7 Mo, hébergé sur le site, sans Vimeo). Rien n'est téléchargé avant le clic. Avec JavaScript (`src/scripts/presentation.ts`), un bouton lecture blanc est posé en bas à droite de l'affiche et disparaît dès que la vidéo démarre ; sans JavaScript, les commandes natives suffisent. Pas de lecture automatique. Sur ordinateur, le blanc entre la vidéo et « Preuves » est réduit : 48 px sous la vidéo, 64 px au-dessus des preuves (64 px de chaque côté sur mobile). L'affiche est `src/assets/poster-presentation.png` (première image de la vidéo), convertie en WebP par Astro. La vidéo n'a ni voix ni sous-titres (textes à l'écran, illustrations, captures).
+- **Références à l'ADOPS59 :** `AFFICHER_ADOPS59` dans `src/reglages.mjs`, à `false` depuis le 2026-12-23. À `false`, sont masqués : lien « Témoignage » du menu, lien du hero, chiffres dans Preuves, section Témoignage, une phrase dans deux réponses de la FAQ (et leurs données structurées) ; la section équipe parle « des médecins et des équipes d'ADOPS ». Pour tout republier : mettre `true`, lancer `npm run check`, livrer ; les tests s'adaptent au réglage. La vidéo de présentation, qui montre l'ADOPS59 et Ordigard dans l'image, a son propre réglage. La politique de confidentialité cite toujours Vimeo.
 - **Vidéo (témoignage) :** la vignette locale s'affiche avec un lien de repli vers Vimeo ; au clic, un script remplace le lien par un bouton, puis charge `https://player.vimeo.com/video/1202756436?dnt=1&autoplay=1` dans un iframe. Aucun cookie avant le clic.
 - **Apparitions au défilement :** éléments `data-reveal` qui apparaissent en fondu. Actif seulement si le script est démarré (classe `reveal-ready`) et si l'utilisateur n'a pas demandé moins d'animations.
 

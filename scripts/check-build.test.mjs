@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { AFFICHER_ADOPS59, AFFICHER_PRESENTATION } from "../src/reglages.mjs";
 import * as cheerio from "cheerio";
 
 const TITLE =
@@ -117,7 +118,7 @@ test("accueil : balises Open Graph et JSON-LD Organization + SoftwareApplication
   assert.equal($('meta[property="og:image"]').attr("content"), "https://www.daybydoc.fr/og-image.png");
   assert.equal($('meta[property="og:title"]').attr("content"), TITLE);
   const types = $('script[type="application/ld+json"]').map((_, e) => JSON.parse($(e).text())["@type"]).get();
-  assert.deepEqual(types.sort(), ["FAQPage", "Organization", "SoftwareApplication", "VideoObject"]);
+  assert.deepEqual(types.sort(), ["FAQPage", "Organization", "SoftwareApplication", ...(AFFICHER_PRESENTATION ? ["VideoObject"] : [])]);
 });
 
 function jsonLd($, type) {
@@ -132,12 +133,12 @@ test("données structurées : FAQPage reprend exactement les questions et répon
   const $ = home();
   const faq = jsonLd($, "FAQPage");
   const shown = $("section#faq .faq__item").map((_, e) => [[$(e).find("h3 button").text().trim(), $(e).find(".faq__panel").text().trim()]]).get();
-  assert.equal(faq.mainEntity.length, 9);
+  assert.equal(faq.mainEntity.length, 8);
   assert.deepEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), shown);
   assert.ok(faq.mainEntity.every((q) => q["@type"] === "Question" && q.acceptedAnswer["@type"] === "Answer"));
 });
 
-test("données structurées : VideoObject de la présentation", () => {
+test("données structurées : VideoObject de la présentation", { skip: !AFFICHER_PRESENTATION && "vidéo masquée" }, () => {
   const $ = home();
   const v = jsonLd($, "VideoObject");
   assert.equal(v.name, "DaybyDoc en une minute");
@@ -149,7 +150,7 @@ test("données structurées : VideoObject de la présentation", () => {
   assert.ok(v.description.length > 40);
 });
 
-test("en-tête : logo, 5 ancres + lien Guides, CTA démo, burger accessible, pas de « Se connecter »", () => {
+test("en-tête : logo, ancres + lien Guides, CTA démo, burger accessible, pas de « Se connecter »", () => {
   const $ = home();
   const h = $("header");
   assert.equal(h.length, 1);
@@ -157,7 +158,7 @@ test("en-tête : logo, 5 ancres + lien Guides, CTA démo, burger accessible, pas
   const nav = h.find('nav[aria-label="Sections de la page"] a').map((_, a) => [[$(a).attr("href"), $(a).text().trim()]]).get();
   assert.deepEqual(nav, [
     ["#fonctionnement", "Comment ça marche"], ["#regles", "Vos règles"], ["#profils", "Profils"],
-    ["#temoignage", "Témoignage"], ["#faq", "FAQ"], ["/guides", "Guides"],
+    ...(AFFICHER_ADOPS59 ? [["#temoignage", "Témoignage"]] : []), ["#faq", "FAQ"], ["/guides", "Guides"],
   ]);
   assert.equal(h.find('a[href="https://dbyd.fr"]').length, 0);
   assert.ok(!/Se connecter/.test(h.text()), "pas de lien « Se connecter » dans l'en-tête");
@@ -195,12 +196,13 @@ test("hero : titre, surtitre, sous-titre, CTA corail, ordinateur prioritaire", (
   assert.equal($("h1#hero-titre").text().replace(/\s+/g, " ").trim(), "Vos gardes médicales, réparties en un clic, selon vos règles");
   assert.equal($("h1 strong").text(), "vos règles");
   assert.equal(hero.find(".hero__eyebrow").text().trim(), "Logiciel de planning des gardes de permanence des soins pour les ADOPS, maisons médicales et associations de régulation");
-  assert.equal(hero.find(".hero__lead").text().trim(), "DaybyDoc se paramètre selon les règles de votre ADOPS, répartit les gardes automatiquement, gère échanges et gardes vacantes, et transmet le planning à Ordigard.");
-  const cta = hero.find('a.btn.btn--coral[href="#presentation"]');
-  assert.equal(cta.text().trim(), "Voir la présentation");
-  assert.equal(cta.find('svg[aria-hidden="true"] path').length, 1, "picto play dans le bouton");
-  assert.equal(hero.find('a.btn--coral[href="#demo"]').length, 0, "plus de bouton démo dans le hero");
-  assert.equal(hero.find('a[href="#temoignage"]').text().trim(), "Voir le témoignage de l'ADOPS59");
+  assert.equal(hero.find(".hero__lead").text().trim(), "DaybyDoc se paramètre selon les règles de votre ADOPS, répartit les gardes automatiquement et gère échanges et gardes vacantes.");
+  const cta = hero.find("a.btn.btn--coral");
+  assert.equal(cta.length, 1);
+  assert.equal(cta.attr("href"), AFFICHER_PRESENTATION ? "#presentation" : "#demo");
+  assert.equal(cta.text().trim(), AFFICHER_PRESENTATION ? "Voir la présentation" : "Demander une démo");
+  assert.equal(cta.find('svg[aria-hidden="true"] path').length, AFFICHER_PRESENTATION ? 1 : 0, "picto play réservé à la vidéo");
+  assert.equal(hero.find('a[href="#temoignage"]').text().trim(), AFFICHER_ADOPS59 ? "Voir le témoignage de l'ADOPS59" : "");
   const img = hero.find('.hero__laptop img[alt="Planning mensuel des gardes dans DaybyDoc, sur ordinateur"]');
   assert.equal(img.length, 1);
   assert.equal(img.attr("loading"), "eager");
@@ -235,12 +237,12 @@ test("hero : bandeau des activités", () => {
   assert.equal(band.find('li [aria-hidden="true"] svg').length, 4);
 });
 
-test("preuves : deux articles ADOPS85 et ADOPS59 avec leurs chiffres", () => {
+test("preuves : ADOPS85 (et ADOPS59 si affichée) avec leurs chiffres", () => {
   const $ = home();
   const s = $("section#preuves");
   assert.equal(s.find("h2").length, 1);
-  assert.deepEqual(s.find("article h3").map((_, e) => $(e).text()).get(), ["ADOPS85 - Vendée", "ADOPS59 - Nord"]);
-  assert.deepEqual(s.find("article .stat__num").map((_, e) => $(e).text()).get(), ["+500", "+15", "3", "50", "3"]);
+  assert.deepEqual(s.find("article h3").map((_, e) => $(e).text()).get(), ["ADOPS85 - Vendée", ...(AFFICHER_ADOPS59 ? ["ADOPS59 - Nord"] : [])]);
+  assert.deepEqual(s.find("article .stat__num").map((_, e) => $(e).text()).get(), ["+500", "+15", "3", ...(AFFICHER_ADOPS59 ? ["50", "3"] : [])]);
 });
 
 test("avant/après : tableau ARIA de 6 lignes, 2 colonnes", () => {
@@ -313,14 +315,34 @@ test("profils : 3 blocs desktop et accordéon mobile (premier ouvert)", () => {
   assert.equal(s.find(".prof-row li").length, 12);
 });
 
-test("intégrations : 5 éléments", () => {
+test("vidéo de présentation masquée : ni section, ni lien, ni fichier publié", { skip: AFFICHER_PRESENTATION && "vidéo affichée" }, () => {
+  const $ = home();
+  assert.equal($("video, #presentation").length, 0);
+  assert.ok(!/presentation\.mp4|#presentation/.test($.html()));
+  assert.ok(!existsSync("dist/video/presentation.mp4"), "le fichier ne doit pas être accessible par son adresse");
+  assert.equal($("section").eq(1).attr("id"), "preuves");
+});
+
+test("ADOPS59 masquée : aucune trace dans les pages, aucun lien mort", { skip: AFFICHER_ADOPS59 && "ADOPS59 affichée" }, () => {
+  const pages = readdirSync("dist", { recursive: true }).filter((f) => f.endsWith(".html"));
+  assert.ok(pages.length >= 9);
+  assert.deepEqual(pages.filter((f) => /adops ?-?59|ryckewaert|1202756436|#temoignage/i.test(readFileSync(`dist/${f}`, "utf8"))), []);
+});
+
+test("Ordigard n'est cité sur aucune page (demande du 2026-12-23)", () => {
+  const pages = readdirSync("dist", { recursive: true }).filter((f) => f.endsWith(".html"));
+  assert.ok(pages.length >= 9);
+  assert.deepEqual(pages.filter((f) => /ordigard/i.test(readFileSync(`dist/${f}`, "utf8"))), []);
+});
+
+test("intégrations : 4 éléments", () => {
   const $ = home();
   assert.deepEqual($("section#integrations li h3").map((_, e) => $(e).text()).get(), [
-    "Ordigard", "Connexion par e-CPS", "Agendas personnels", "Traçabilité", "Données protégées",
+    "Connexion par e-CPS", "Agendas personnels", "Traçabilité", "Données protégées",
   ]);
 });
 
-test("témoignage : vignette locale, lien Vimeo de repli, aucun iframe au chargement", () => {
+test("témoignage : vignette locale, lien Vimeo de repli, aucun iframe au chargement", { skip: !AFFICHER_ADOPS59 && "ADOPS59 masquée" }, () => {
   const $ = home();
   const s = $("section#temoignage");
   assert.equal(s.find("h2").text(), "Ce qu'en dit l'ADOPS59");
@@ -352,7 +374,6 @@ const QUESTIONS = [
   "Notre ADOPS fonctionne différemment des autres. DaybyDoc peut-il s'adapter ?",
   "La répartition est-elle vraiment équitable ?",
   "Nos médecins sont-ils à l'aise avec ce type d'outil ?",
-  "DaybyDoc remplace-t-il Ordigard ?",
   "Combien de temps faut-il pour démarrer ?",
   "Que se passe-t-il si nous avons besoin d'une évolution ?",
   "Nous avons un besoin très particulier. Pouvez-vous le développer ?",
@@ -360,13 +381,13 @@ const QUESTIONS = [
   "Qu'est-ce que la permanence des soins ambulatoire (PDSA) ?",
 ];
 
-test("faq : 9 questions, première ouverte, boutons reliés à leur panneau", () => {
+test("faq : 8 questions, première ouverte, boutons reliés à leur panneau", () => {
   const $ = home();
   const s = $("section#faq");
   assert.equal(s.find("h2").text(), "Questions fréquentes");
   const btns = s.find("h3 > button[aria-expanded]");
   assert.deepEqual(btns.map((_, e) => $(e).text().trim()).get(), QUESTIONS);
-  assert.deepEqual(btns.map((_, e) => $(e).attr("aria-expanded")).get(), ["true", "false", "false", "false", "false", "false", "false", "false", "false"]);
+  assert.deepEqual(btns.map((_, e) => $(e).attr("aria-expanded")).get(), ["true", "false", "false", "false", "false", "false", "false", "false"]);
   btns.each((_, b) => {
     const panel = $(`#${$(b).attr("aria-controls")}`);
     assert.equal(panel.length, 1);
@@ -377,10 +398,10 @@ test("faq : 9 questions, première ouverte, boutons reliés à leur panneau", ()
 test("faq : réponses sur la régulation et la permanence des soins (référencement)", () => {
   const $ = home();
   const panels = $("section#faq .faq__panel").map((_, e) => $(e).text()).get();
-  assert.match(panels[7], /régulation/);
-  assert.match(panels[7], /ADOPS59/);
-  assert.match(panels[8], /soins non programmés/);
-  assert.match(panels[8], /nuits, week-ends et jours fériés/);
+  assert.match(panels[6], /régulation/);
+  assert.equal(/ADOPS59/.test(panels[6]), AFFICHER_ADOPS59);
+  assert.match(panels[7], /soins non programmés/);
+  assert.match(panels[7], /nuits, week-ends et jours fériés/);
 });
 
 test("faq : colonne gauche avec rassurances et contact", () => {
@@ -448,7 +469,7 @@ test("merci et 404 : titre, retour accueil, ancres du menu absolues hors accueil
   assert.equal(n("h1").text(), "Page introuvable");
   assert.equal(n('main a[href="/"]').text().trim(), "Retour à l'accueil");
   assert.deepEqual(n('header nav[aria-label="Sections de la page"] a').map((_, a) => n(a).attr("href")).get(),
-    ["/#fonctionnement", "/#regles", "/#profils", "/#temoignage", "/#faq", "/guides"]);
+    ["/#fonctionnement", "/#regles", "/#profils", ...(AFFICHER_ADOPS59 ? ["/#temoignage"] : []), "/#faq", "/guides"]);
 });
 
 test("sitemap : accueil, pages légales et guides, sans merci ni 404", () => {
@@ -517,7 +538,7 @@ test("titre « Vos règles » du 2026-12-07 : « règles de fonctionnement », p
   assert.equal(wrap.text(), "applique");
 });
 
-test("présentation : section vidéo juste sous le hero, lecteur natif sans chargement avant le clic", () => {
+test("présentation : section vidéo juste sous le hero, lecteur natif sans chargement avant le clic", { skip: !AFFICHER_PRESENTATION && "vidéo masquée" }, () => {
   const $ = home();
   assert.equal($("section").eq(1).attr("id"), "presentation", "juste après le hero");
   const s = $("section#presentation");
@@ -534,7 +555,7 @@ test("présentation : section vidéo juste sous le hero, lecteur natif sans char
   assert.ok(existsSync("dist/video/presentation.mp4"), "fichier vidéo publié");
 });
 
-test("espace blanc réduit entre la vidéo et « Preuves » (2026-12-11) : 48 px sous la vidéo, 64 px au-dessus des preuves", () => {
+test("espace blanc réduit entre la vidéo et « Preuves » (2026-12-11) : 48 px sous la vidéo, 64 px au-dessus des preuves", { skip: !AFFICHER_PRESENTATION && "vidéo masquée" }, () => {
   const css = readdirSync("dist/_astro").filter((f) => f.endsWith(".css")).map((f) => readFileSync(`dist/_astro/${f}`, "utf8")).join("");
   const home$ = home();
   const html = home$.html();
@@ -595,7 +616,7 @@ for (const g of GUIDES) {
 test("guides : contenu des trois textes validés", () => {
   const lex = load(`guides/${GUIDES[0].slug}.html`);
   const terms = lex("main article h2").map((_, e) => lex(e).text().trim()).get();
-  assert.deepEqual(terms, ["ADOPS", "ARS", "CDOM", "CPTS", "Garde de secteur", "Garde vacante", "Maison médicale de garde (MMG)", "Médecin mobile", "MSP", "Ordigard", "PDSA", "Régulation médicale libérale", "SAMU", "SAS", "Tableau de garde"]);
+  assert.deepEqual(terms, ["ADOPS", "ARS", "CDOM", "CPTS", "Garde de secteur", "Garde vacante", "Maison médicale de garde (MMG)", "Médecin mobile", "MSP", "PDSA", "Régulation médicale libérale", "SAMU", "SAS", "Tableau de garde"]);
   const cas = load(`guides/${GUIDES[1].slug}.html`);
   assert.match(cas("main article").text(), /ADOPS85 gère plus de 15 plannings/);
   assert.match(cas("main article").text(), /du principe d’équité et sans doublon/);

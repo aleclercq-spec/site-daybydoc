@@ -1,7 +1,8 @@
 ---
 import Dot from "../ui/Dot.astro";
+import { AFFICHER_ADOPS59, AFFICHER_PRESENTATION } from "../../reglages.mjs";
 ---
-<section class="section section--white preuves" id="preuves" aria-labelledby="preuves-titre">
+<section class:list={["section section--white preuves", { "preuves--sans-video": !AFFICHER_PRESENTATION }]} id="preuves" aria-labelledby="preuves-titre">
   <div class="container">
     <h2 id="preuves-titre">Ils organisent leur permanence des soins avec DaybyDoc<Dot /></h2>
     <div class="preuves__cards">
@@ -13,6 +14,7 @@ import Dot from "../ui/Dot.astro";
           <div class="stat"><p class="stat__num">3</p><p class="stat__label">types de garde : secteur, mobile, régulation</p></div>
         </div>
       </article>
+      {AFFICHER_ADOPS59 && (
       <article class="preuves__card" aria-labelledby="adops59" data-reveal>
         <h3 id="adops59">ADOPS59 - Nord</h3>
         <div class="stats stats--2">
@@ -20,11 +22,13 @@ import Dot from "../ui/Dot.astro";
           <div class="stat"><p class="stat__num">3</p><p class="stat__label">ans d'utilisation</p></div>
         </div>
       </article>
+      )}
     </div>
   </div>
 </section>
 <style>
   .preuves { padding-block: 64px 104px; }
+  .preuves--sans-video { padding-top: 104px; }
   .preuves h2 { max-width: 760px; }
   .preuves__cards { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px; }
   .preuves__card {
@@ -44,6 +48,7 @@ import Dot from "../ui/Dot.astro";
 
   @media (max-width: 767px) {
     .preuves { padding-block: 64px; }
+    .preuves--sans-video { padding-top: 64px; }
     .preuves__card { padding: 28px 24px; }
     .stats { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 20px; }
     .stat { display: flex; align-items: baseline; gap: 14px; }

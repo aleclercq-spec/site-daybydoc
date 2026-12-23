@@ -1,4 +1,5 @@
 ---
+import { AFFICHER_ADOPS59, AFFICHER_PRESENTATION } from "../reglages.mjs";
 import Base from "../layouts/Base.astro";
 import Hero from "../components/sections/Hero.astro";
 import Presentation from "../components/sections/Presentation.astro";
@@ -21,14 +22,14 @@ import Demo from "../components/sections/Demo.astro";
   stickyCta
 >
   <Hero />
-  <Presentation />
+  {AFFICHER_PRESENTATION && <Presentation />}
   <Preuves />
   <AvantApres />
   <CommentCaMarche />
   <VosRegles />
   <Profils />
   <Integrations />
-  <Temoignage />
+  {AFFICHER_ADOPS59 && <Temoignage />}
   <Equipe />
   <Deploiement />
   <Faq />

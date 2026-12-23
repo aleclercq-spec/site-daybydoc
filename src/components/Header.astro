@@ -1,4 +1,5 @@
 ---
+import { AFFICHER_ADOPS59 } from "../reglages.mjs";
 import logo from "../assets/logo-daybydoc-couleur.svg";
 
 const onHome = /^\/(index(\.html)?)?$/.test(Astro.url.pathname);
@@ -7,9 +8,9 @@ const links = [
   ["fonctionnement", "Comment ça marche"],
   ["regles", "Vos règles"],
   ["profils", "Profils"],
-  ["temoignage", "Témoignage"],
+  ...(AFFICHER_ADOPS59 ? [["temoignage", "Témoignage"]] : []),
   ["faq", "FAQ"],
-] as const;
+];
 const inGuides = /^\/guides(\/|$)/.test(Astro.url.pathname.replace(/\.html$/, ""));
 ---
 <header class="site-header">

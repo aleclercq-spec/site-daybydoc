@@ -1,4 +1,5 @@
 ---
+import { AFFICHER_ADOPS59, AFFICHER_PRESENTATION } from "../../reglages.mjs";
 import { Image } from "astro:assets";
 import Dot from "../ui/Dot.astro";
 import planning from "../../assets/capture-hero-planning.png";
@@ -21,14 +22,20 @@ const activites = [
     <div class="hero__text">
       <p class="hero__eyebrow">Logiciel de planning des gardes de permanence des soins pour les ADOPS, maisons médicales et associations de régulation</p>
       <h1 id="hero-titre">Vos gardes médicales, réparties en un clic, selon <strong>vos règles</strong><Dot /></h1>
-      <p class="hero__lead">DaybyDoc se paramètre selon les règles de votre ADOPS, répartit les gardes automatiquement, gère échanges et gardes vacantes, et transmet le planning à Ordigard.</p>
+      <p class="hero__lead">DaybyDoc se paramètre selon les règles de votre ADOPS, répartit les gardes automatiquement et gère échanges et gardes vacantes.</p>
       <div class="hero__actions">
+        {AFFICHER_PRESENTATION ? (
         <a class="btn btn--coral hero__cta" href="#presentation">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>Voir la présentation
         </a>
+        ) : (
+        <a class="btn btn--coral hero__cta" href="#demo">Demander une démo</a>
+        )}
+        {AFFICHER_ADOPS59 && (
         <a class="hero__video" href="#temoignage">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>Voir le témoignage de l'ADOPS59
         </a>
+        )}
       </div>
     </div>
 

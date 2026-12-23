@@ -150,3 +150,25 @@ Pourquoi : du contenu de fond rattrape le concurrent Planali (4 articles, 9 page
 Coût si c'est faux : 3 pages à entretenir ; l'équité est calculée par planning (pas sur tous les plannings d'un médecin), le texte ne promet donc qu'un objectif ; les comportements décrits viennent d'une lecture du code, pas d'un test dans l'application (à vérifier avant d'insister) ; une seule date de publication codée en dur.
 
 **Précision (2026-12-21) : chiffre des plannings de l'ADOPS85** — « 11 plannings interdépendants » devient « +15 » sur l'accueil, pour s'accorder avec l'étude de cas (« plus de 15 plannings »). Fourni par l'utilisateur, non vérifié par Claude. Coût si c'est faux : un chiffre public inexact ; les maquettes gardent « 11 » jusqu'à resynchronisation.
+
+## 2026-12-23 — Ordigard n'est plus cité sur le site
+
+Choix : toutes les mentions d'Ordigard sont retirées (demande de l'utilisateur) : carte de la section Intégrations, fin du sous-titre du hero, question de la FAQ « DaybyDoc remplace-t-il Ordigard ? » (et ses données structurées), entrée et description du lexique, texte prévu pour le guide « Tableau de garde ». Remplace, dans la décision du 2026-12-22 sur le lot référencement, la mention « l'outil reste cité sur l'accueil, dans la FAQ et le lexique ».
+Pourquoi : demande de l'utilisateur, motif non précisé. La grille des intégrations passe à 4 colonnes, puis 2 sous 1100 px pour ne pas laisser un élément seul sur sa ligne.
+Limite : les maquettes gardent ces textes, ajoutés aux écarts connus de `check:texts`. Un test vérifie qu'aucune page ne cite Ordigard.
+Coût si c'est faux : le site ne dit plus que le planning est transmis à l'Ordre sans ressaisie, et perd sa visibilité sur « ordigard » ; textes à rétablir depuis l'historique git.
+
+## 2026-12-23 — ADOPS59 masquée temporairement par un réglage
+
+Choix : toutes les références à l'ADOPS59 dépendent d'une seule ligne, `AFFICHER_ADOPS59` dans `src/reglages.mjs` (demande de l'utilisateur, qui veut pouvoir republier vite). Les textes restent dans le code, pas dans les pages publiées.
+Pourquoi : republier en une ligne, sans restaurer d'anciens fichiers ; un test vérifie qu'aucune page ne garde de trace ni de lien mort quand le réglage est à `false`.
+Écarté : supprimer puis rétablir par git (conflits probables avec le lot référencement) ; masquer en CSS (le contenu resterait lisible par Google).
+Limites : la vidéo de présentation cite l'ADOPS59 et Ordigard dans l'image, à remplacer ou retirer séparément ; Intégrations et Équipe, toutes deux sur fond teal, se suivent tant que le témoignage est masqué ; le lot référencement en préparation cite aussi l'ADOPS59.
+Coût si c'est faux : le site perd son seul témoignage client et une référence sur deux.
+
+## 2026-12-23 — Vidéo de présentation masquée, bouton du hero vers la démo
+
+Choix : la section vidéo dépend de `AFFICHER_PRESENTATION` (`src/reglages.mjs`), à `false` ; le bouton corail du hero devient « Demander une démo » vers `#demo` (accord de l'utilisateur). Suspend, tant que la vidéo est masquée, le choix de ne pas avoir de bouton démo dans le hero.
+Pourquoi : la vidéo montre dans l'image l'ADOPS59, une carte « Ordigard » et « 11 plannings » au lieu de +15. Réglage distinct de celui de l'ADOPS59 : une vidéo corrigée pourra revenir avant l'ADOPS59.
+Le fichier est aussi retiré du site construit, sinon il resterait lisible à son adresse directe, déjà transmise à Google.
+Coût si c'est faux : plus aucune vidéo sur l'accueil ; Google peut signaler la disparition de la vidéo dans la Search Console.

@@ -4,6 +4,7 @@
 //  - le lecteur Vimeo n'est demandé qu'après le clic (avec dnt=1).
 import { spawn } from "node:child_process";
 import puppeteer from "puppeteer-core";
+import { AFFICHER_ADOPS59 } from "../src/reglages.mjs";
 
 const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 4322;
@@ -34,12 +35,14 @@ try {
   const cookies = await page.cookies();
   cookies.length ? fail(`cookies avant clic : ${cookies.map((c) => c.name)}`) : ok("aucun cookie avant le clic vidéo");
 
-  // 2. Lecteur Vimeo seulement après le clic
-  await page.evaluate(() => document.getElementById("temoignage").scrollIntoView());
-  await page.click(".video button.video__play");
-  await page.waitForSelector(".video iframe");
-  const src = await page.$eval(".video iframe", (f) => f.src);
-  src === "https://player.vimeo.com/video/1202756436?dnt=1&autoplay=1" ? ok("iframe Vimeo (dnt=1) injectée au clic") : fail(`src iframe inattendu : ${src}`);
+  // 2. Lecteur Vimeo seulement après le clic (section absente quand l'ADOPS59 est masquée)
+  if (AFFICHER_ADOPS59) {
+    await page.evaluate(() => document.getElementById("temoignage").scrollIntoView());
+    await page.click(".video button.video__play");
+    await page.waitForSelector(".video iframe");
+    const src = await page.$eval(".video iframe", (f) => f.src);
+    src === "https://player.vimeo.com/video/1202756436?dnt=1&autoplay=1" ? ok("iframe Vimeo (dnt=1) injectée au clic") : fail(`src iframe inattendu : ${src}`);
+  }
   await page.close();
 
   // 2 bis. Sans JavaScript en mobile : l'en-tête déplié ne doit pas rester collant
@@ -122,7 +125,7 @@ try {
         const a = li.getBoundingClientRect(), b = li.querySelector(".integ__icon").getBoundingClientRect();
         return Math.abs(a.left + a.width / 2 - (b.left + b.width / 2));
       }));
-    off.length === 5 && off.every((d) => d <= 1) ? ok(`5 pictos d'intégrations centrés sur leur paragraphe @${width}px`) : fail(`pictos d'intégrations non centrés @${width}px (écarts ${off.map((d) => d.toFixed(1)).join(", ")} px)`);
+    off.length === 4 && off.every((d) => d <= 1) ? ok(`4 pictos d'intégrations centrés sur leur paragraphe @${width}px`) : fail(`pictos d'intégrations non centrés @${width}px (écarts ${off.map((d) => d.toFixed(1)).join(", ")} px)`);
     await p.close();
   }
   for (const width of [1440, 820]) {
