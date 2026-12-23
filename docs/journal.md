@@ -18,6 +18,7 @@ Ce qui a été fait, par date (du plus récent au plus ancien), puis ce qui rest
 
 ## 2026-12-23
 
+- Filet clair ajouté entre Intégrations et Équipe, tant que le témoignage est masqué (branche `fix/filet-equipe`).
 - Livraison des retraits ci-dessous par la branche `fix/masquer-references`, fusionnée dans `main` (accord de l'utilisateur) ; le lot référencement reste à part.
 - Références à l'ADOPS59 masquées par le réglage `AFFICHER_ADOPS59` (`src/reglages.mjs`). Vidéo de présentation masquée aussi (`AFFICHER_PRESENTATION`), car elle montre l'ADOPS59 et Ordigard ; bouton du hero vers la demande de démo.
 - Toutes les mentions d'Ordigard retirées du site : section Intégrations (4 éléments), hero, FAQ (8 questions), lexique (14 entrées), et texte prévu du guide « Tableau de garde ».

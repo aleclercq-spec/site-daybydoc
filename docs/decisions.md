@@ -172,3 +172,9 @@ Choix : la section vidéo dépend de `AFFICHER_PRESENTATION` (`src/reglages.mjs`
 Pourquoi : la vidéo montre dans l'image l'ADOPS59, une carte « Ordigard » et « 11 plannings » au lieu de +15. Réglage distinct de celui de l'ADOPS59 : une vidéo corrigée pourra revenir avant l'ADOPS59.
 Le fichier est aussi retiré du site construit, sinon il resterait lisible à son adresse directe, déjà transmise à Google.
 Coût si c'est faux : plus aucune vidéo sur l'accueil ; Google peut signaler la disparition de la vidéo dans la Search Console.
+
+## 2026-12-23 — Filet entre Intégrations et Équipe tant que le témoignage est masqué
+
+Choix : filet clair de 1 px, à la largeur du contenu, identique à celui de la section Intégrations ; il disparaît quand `AFFICHER_ADOPS59` repasse à `true` (demande de l'utilisateur).
+Pourquoi : sans le témoignage, les deux sections teal se confondaient. Écarté : passer Équipe sur fond blanc, elle se confondrait avec Déploiement.
+Coût si c'est faux : nul, une classe à retirer.

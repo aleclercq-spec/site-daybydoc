@@ -355,6 +355,12 @@ test("témoignage : vignette locale, lien Vimeo de repli, aucun iframe au charge
   assert.match(s.find("blockquote").text(), /On a eu affaire à des gens qui savent de quoi ils parlent\./);
 });
 
+test("équipe : filet de séparation seulement quand elle suit une autre section teal (témoignage masqué)", () => {
+  const s = home()("section#equipe");
+  assert.equal(s.prev("section").hasClass("section--teal"), !AFFICHER_ADOPS59);
+  assert.equal(s.hasClass("equipe-filet"), !AFFICHER_ADOPS59);
+});
+
 test("équipe : lien 9troisquarts, photo et logo", () => {
   const $ = home();
   const s = $("section#equipe");

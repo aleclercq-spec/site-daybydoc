@@ -5,7 +5,7 @@ import { AFFICHER_ADOPS59 } from "../../reglages.mjs";
 import photo from "../../assets/photo-equipe-9troisquarts.jpg";
 import logo9 from "../../assets/logo-9troisquarts.png";
 ---
-<section class="section section--teal" id="equipe" aria-labelledby="eq-titre">
+<section class:list={["section section--teal", { "equipe-filet": !AFFICHER_ADOPS59 }]} id="equipe" aria-labelledby="eq-titre">
   <div class="container equipe">
     <div class="equipe__text">
       <h2 id="eq-titre">Pensé avec des médecins, développé par des spécialistes<Dot /></h2>
@@ -21,6 +21,12 @@ import logo9 from "../../assets/logo-9troisquarts.png";
   </div>
 </section>
 <style>
+  /* Témoignage masqué : la section suit Intégrations, elle aussi sur fond teal. */
+  .equipe-filet { position: relative; }
+  .equipe-filet::before {
+    content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter);
+    max-width: var(--container); margin-inline: auto; height: 1px; background: var(--neutral-3);
+  }
   .equipe { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 80px; }
   .equipe__text { flex: 1 1 420px; min-width: 0; }
   .equipe__text p { margin-top: 24px; font-size: 18px; line-height: 1.65; color: var(--c-muted); }
